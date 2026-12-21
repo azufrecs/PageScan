@@ -1,0 +1,211 @@
+# AGENTS.md - PageScan
+
+Guia para trabajar en este proyecto (agregar programas, cambiar fuentes, tocar el motor).
+Esta escrito para que un agente o una persona pueda retomar el proyecto sin contexto previo.
+
+## Que es PageScan
+
+Dos modos en un mismo script de PowerShell 5.1:
+
+- **Recolector** (solo en la PC recolectora): recorre la raiz de las carpetas de `paginas.txt`,
+  obtiene la **version local real** de cada programa (nombre de fichero o metadatos PE/MSI),
+  consulta la **ultima version publicada** en la web, escribe `estado.json` y lo sube a GitHub.
+- **Descarga** (cualquier otra PC): baja `estado.json` de GitHub y muestra solo los programas
+  con `web > local`, con su pagina de descarga. No consulta versiones en vivo ni escribe nada
+  (salvo `informe.html` local). Si no puede bajar de GitHub, usa la copia local de `estado.json`.
+
+Objetivo del usuario: descargar los instaladores manualmente y archivarlos; PageScan solo avisa
+que hay version nueva y da el enlace.
+
+## Archivos
+
+| Archivo | Rol | Se commitea |
+|---|---|---|
+| `revisar_paginas.ps1` | Motor completo (recolector, descarga, informe HTML, ventana WinForms, git push) | Si |
+| `revisar_paginas.bat` | Lanzador de doble clic; pasa argumentos al .ps1 | Si |
+| `paginas.txt` | Lista de programas/carpetas/fuentes/URLs (editable) | Si |
+| `config.json` | GUID/serial de la PC recolectora, URL de `estado.json`, `git_push` | Si |
+| `estado.json` | Resultado publicado; lo lee la PC de descarga | Si |
+| `informe.html` | Informe local generado en cada corrida | No (gitignore) |
+| `manual.txt` | Overrides manuales `id=version` | No (gitignore) |
+| `psiphon3.exe`, `psiphon3.exe.orig` | VPN para abrir enlaces bloqueados | No (gitignore) |
+
+Repositorio: `https://github.com/azufrecs/PageScan` (publico, rama `main`).
+URL raw de estado: `https://raw.githubusercontent.com/azufrecs/PageScan/main/estado.json`.
+
+## Uso
+
+```
+revisar_paginas.bat                  -> modo automatico (por MachineGuid / serial de D:)
+revisar_paginas.bat recolector       -> fuerza recoleccion
+revisar_paginas.bat descarga         -> fuerza descarga
+revisar_paginas.bat -NoWindow        -> sin ventana resumen
+revisar_paginas.bat -NoPush          -> recolecta pero no sube a GitHub
+```
+
+Parametros del .ps1: `-Modo auto|recolector|descarga` (posicional 0), `-NoWindow`, `-NoPush`,
+y `-GuiFile` (interno, no usar a mano).
+
+Deteccion de la PC recolectora: `MachineGuid` = `278ad08c-2794-499e-9939-e6ab251f5b53`
+(HKLM:\SOFTWARE\Microsoft\Cryptography) o serial del volumen D: = `CCC765C0`.
+No se usa nombre de PC ni IP (ambas PC se llaman igual). Si no coincide, modo descarga.
+
+Al terminar (sin `-NoWindow`) la ventana se abre en un **proceso PowerShell oculto aparte**
+(`Start-SummaryWindow` escribe un JSON temporal y lanza `powershell -WindowStyle Hidden -GuiFile`),
+por lo que la consola del .bat se cierra y queda solo la ventana.
+
+## Cómo agregar un programa nuevo (lo mas habitual)
+
+1. Abre `paginas.txt` y agrega **una linea** al final del grupo que corresponda
+   (`Instalados`, `No instalados` o `Curiosear`), con exactamente **7 columnas** separadas por `|`:
+
+   ```
+   id|nombre|grupo|carpeta|filtro|fuente|url
+   ```
+
+   Ejemplo real:
+   ```
+   ventoy|Ventoy|Instalados|D:\software\.ventoy|(?i)^ventoy-|winget:Ventoy.Ventoy|https://www.ventoy.net/en/download.html
+   ```
+
+2. Coloca el instalador en la carpeta (solo se mira la raiz, sin subcarpetas).
+3. Prueba sin publicar:
+   ```
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\revisar_paginas.ps1 -NoWindow -NoPush
+   ```
+   Mira la consola y `estado.json`. Debe salir `al dia`, `X -> Y` o, como mucho, `REVISAR` con motivo.
+4. Si quedo bien, corre normal (sube `estado.json` a GitHub):
+   ```
+   .\revisar_paginas.bat
+   ```
+5. Commitea los cambios de codigo/datos (el `estado.json` ya lo commitea el script):
+   ```
+   git add paginas.txt revisar_paginas.ps1 .gitignore
+   git commit -m "Agrega <programa>"
+   git push
+   ```
+
+Reglas de las columnas:
+
+- `id`: clave en `estado.json`. **No cambiarla** una vez publicado (rompe la comparacion historica).
+  Minusculas, sin espacios (ej. `filezilla-server`, `notepad++`).
+- `nombre`: texto visible en informe/ventana.
+- `grupo`: `Instalados`, `No instalados` o `Curiosear`.
+- `carpeta`: ruta con los instaladores (solo raiz).
+- `filtro`: regex .NET sobre el nombre de fichero (vacio = todos). Usa `(?i)` para ignorar mayusculas.
+  Sirve para excluir variantes (ej. `(?i)^TortoiseGit-\d` deja fuera el LanguagePack).
+- `fuente`: ver tabla siguiente.
+- `url`: pagina que se abre en la PC de descarga (y boton "Abrir" en `revisar`).
+
+## Fuentes de version web (`fuente`)
+
+| Sintaxis | Que hace |
+|---|---|
+| `winget:ID` | `winget show --id ID --exact --source winget`; lee `Version:` (es/en) |
+| `choco:ID` | API de chocolatey (OData), ultima version |
+| `github:owner/repo` | `releases?per_page=1`; usa `tag_name` quitando prefijo `v` (incluye prereleases) |
+| `uptodown:URL` | scrape de la pagina de uptodown (espejo para bloqueos desde Cuba) |
+| `url:URL;REGEX` | regex .NET sobre el HTML; si hay grupos se unen con `.`; si el valor trae `, ; &` se separa y se toma la mayor |
+| `url:URL` | solo enlace, no se puede obtener version (usalo con `browse` o acepta `revisar`) |
+| `browse` | solo enlace en "Para curiosear", no se verifica |
+
+Notas:
+- Prefiere la pagina oficial con `url:...;REGEX` cuando winget va atrasado (ej. TortoiseGit, TightVNC).
+- En regex de HTML usa `(?is)` si el texto esta en varias lineas.
+- Para listas de versiones en una sola etiqueta (ej. XAMPP `8.2.37, 8.3.38 & 8.6.1`) el motor separa
+  por `, ; &` y se queda con la mayor.
+- `|` es separador de columnas: **no lo uses** dentro de filtros/regex/URLs.
+
+## Como se obtiene la version local
+
+1. Lista los ficheros de `carpeta` (raiz) y descarta extensiones `ini txt xml reg fac log jpg png
+   lnk md json cfg url pdf` y nombres `key.*`, `BonusPresets*`, `Updater.exe`, `td-portable*`.
+2. Aplica el `filtro`.
+3. Intenta sacar la version del **nombre** con regex generica
+   `(\d+(?:\.\d+)+(?:[\s._-]?(?:alpha|beta|rc)(?:[\s._-]?\d+)?)?)` y se queda con la mayor.
+4. Casos especiales por `id` en `Get-VersionFromFileName`:
+   - `7-zip`: `7z2606` -> `26.06`
+   - `smadav`: `smadav2026rev160` -> `2026.16.0`
+   - `timesynctool`: `NetTimeSetup-320a3` -> `3.20 Alpha 3`
+5. Si ningun nombre trae version, cae a **metadatos** (`Get-VersionFromMetadata`):
+   - `.exe`: mayor entre `FileVersion` y `ProductVersion`
+   - `.zip`: extrae el `.exe`/`.msi` mas grande a temp y lee sus metadatos
+   - `.msi`: `ProductVersion` via COM `WindowsInstaller.Installer`
+6. `manual.txt` (opcional, ignorado por git) puede forzar la local: una linea `id=version` por programa.
+   El resultado queda con nota `version manual (manual.txt)`.
+
+## Comparacion de versiones
+
+`ConvertTo-VersionParts` / `Compare-Versions`: se rellena a 4 numeros; pre-release
+`alpha=1 < beta=2 < rc=3 < final=4`, y dentro del mismo tag se compara el numero (ej. Alpha 3 > Alpha 2).
+Una version desconocida o vacia produce estado `revisar`.
+
+Estados posibles (en `estado.json` se guarda `revisar` y `nota`; el estado se recalcula):
+
+- `actualizacion`: `web > local` -> sale en la lista con enlace.
+- `aldia`: iguales.
+- `revisar`: falta local o web, o `web < local` (fuente desactualizada o version rara). Se muestra con motivo.
+
+## estado.json
+
+```json
+{
+  "generado": "yyyy-MM-ddTHH:mm:ss",
+  "programas": [
+    { "id": "...", "nombre": "...", "grupo": "...", "local": "...", "web": "...",
+      "url": "...", "archivo": "...", "revisar": false, "nota": "" }
+  ],
+  "curiosear": [ { "id": "...", "nombre": "...", "url": "..." } ]
+}
+```
+
+Se escribe en UTF-8 **sin BOM** (importante: los consumidores lo leen tal cual).
+El recolector ademas lo commitea y lo sube (`Invoke-GitPush`: `git add estado.json`,
+commit `estado.json yyyy-MM-dd HH:mm`, `git push -u origin main`; si la rama no es `main`, la renombra).
+
+## Git
+
+- Rama `main`. Remoto `origin` = GitHub. Credenciales via Git Credential Manager.
+- El script solo commitea `estado.json` automaticamente; el resto de cambios los commiteas tu.
+- Mensajes en espanol, cortos: `estado.json 2026-12-21 18:53`, `Agrega <programa>`, etc.
+- No commitear binarios ni artefactos: `.gitignore` ya cubre `informe.html`, `manual.txt`,
+  `psiphon3.exe`, `psiphon3.exe.orig`, `.token`, `*.tmp`.
+- Tras un push, el CDN de `raw.githubusercontent.com` puede tardar unos minutos en servir la
+  version nueva; el modo descarga reintenta y si falla usa la copia local.
+
+## Ventana resumen e informe
+
+- Ventana WinForms: lista de actualizaciones (marcadas), y "A revisar" debajo.
+  Botones: Abrir seleccionadas (avisa si Psiphon no esta activo), Ver informe, Curiosear, Abrir Psiphon, Cerrar.
+  Doble clic abre el elemento.
+- "Abrir Psiphon" busca primero `psiphon3.exe` en la carpeta del proyecto, luego
+  `D:\software\.psiphon3\psiphon3.exe` y rutas tipicas. Psiphon **no** se verifica como programa
+  (decision del usuario); solo es el acceso a enlaces bloqueados.
+- `informe.html`: se regenera en cada corrida (recolector o descarga); no se publica.
+
+## Trampas conocidas (leer antes de tocar el motor)
+
+- PowerShell 5.1: `$ErrorActionPreference='Stop'` + `2>&1` sobre comandos nativos (git/winget)
+  lanza `NativeCommandError` aunque el comando funcione. Dentro de funciones que llaman nativos
+  se pone `$ErrorActionPreference='Continue'` (ver `Invoke-GitPush`, `Get-WingetVersion`).
+- No forzar `ServicePointManager.SecurityProtocol`: rompia la consulta de pfSense.
+- `estado.json` sin BOM; `informe.html` puede llevar BOM (el navegador lo tolera).
+- `Invoke-WebRequest` con `-UseBasicParsing` y User-Agent de navegador; algunas paginas fallan sin UA.
+- `paginas.txt`: una linea por programa, 7 columnas, `#` para comentarios. Menos de 7 columnas se ignora con warning.
+- Filtros: excluir variantes (LanguagePack de TortoiseGit, Extension_Pack de VirtualBox, `td-portable`, etc.)
+  o la version local saldra mal.
+- Los ficheros `psiphon3.exe`/`psiphon3.exe.orig` no deben agregarse al repo.
+- Uptodown se usa como espejo por bloqueos desde Cuba; si una web oficial no responde, considerar `uptodown:`.
+
+## Verificacion rapida
+
+```
+# sintaxis
+[void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\revisar_paginas.ps1), [ref]$null, [ref]$errs); $errs
+
+# recolector sin publicar
+powershell -NoProfile -ExecutionPolicy Bypass -File .\revisar_paginas.ps1 -NoWindow -NoPush
+
+# descarga contra GitHub (o local si no hay red)
+powershell -NoProfile -ExecutionPolicy Bypass -File .\revisar_paginas.ps1 descarga -NoWindow
+```
