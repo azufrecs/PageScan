@@ -43,7 +43,6 @@ tightvnc|TightVNC|Instalados|D:\software\.TightVNC|(?i)^tightvnc-|url:https://ww
 handbrake|HandBrake|Instalados|D:\software\.convertidores\HandBrake|(?i)^HandBrake-|winget:HandBrake.HandBrake|https://handbrake.fr/
 scrcpy|scrcpy|Instalados|D:\software\.scrcpy|(?i)^scrcpy-|winget:Genymobile.scrcpy|https://scrcpy.org/download/
 copyq|CopyQ|Instalados|D:\software\.copyq|(?i)^copyq-|winget:hluk.CopyQ|https://copyq.net/#download
-psiphon|Psiphon 3|Instalados|D:\software\.psiphon3|(?i)^psiphon3\.exe$|github:Psiphon-Inc/psiphon-windows|https://psiphon.ca/es/download.html
 
 # ---------- No instalados (copia archivada, se revisa igual) ----------
 bootstrap|Bootstrap|No instalados|D:\software\.bootstrap|(?i)^bootstrap-|github:twbs/bootstrap|https://getbootstrap.com/
