@@ -25,7 +25,9 @@ param(
     [string]$Modo = 'auto',
 
     [switch]$NoWindow,
-    [switch]$NoPush
+    [switch]$NoPush,
+
+    [string]$GuiFile = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -88,6 +90,8 @@ function Open-Action([string]$target) {
 
 function Get-PsiphonPath {
     $candidates = @(
+        (Join-Path $Root 'psiphon3.exe'),
+        'D:\software\.psiphon3\psiphon3.exe',
         "$env:ProgramFiles\Psiphon3\psiphon3.exe",
         "${env:ProgramFiles(x86)}\Psiphon3\psiphon3.exe",
         "$env:LOCALAPPDATA\Psiphon3\psiphon3.exe",
@@ -393,6 +397,20 @@ function Get-VersionFromMetadata([string]$path) {
     return $null
 }
 
+function Get-PsiphonLocalVersion([string]$path) {
+    try {
+        $r = Invoke-RestMethod -Uri 'https://api.github.com/repos/Psiphon-Inc/psiphon-windows/releases?per_page=10' -TimeoutSec 20 `
+            -Headers @{ 'User-Agent' = 'PageScan'; 'Accept' = 'application/vnd.github+json' }
+        $rels = @($r | Where-Object { $_.tag_name -and $_.published_at } | Sort-Object { [datetime]$_.published_at })
+        if ($rels.Count -eq 0) { return $null }
+        $mtime = (Get-Item -LiteralPath $path).LastWriteTimeUtc
+        $best = $null
+        foreach ($rel in $rels) { if ([datetime]$rel.published_at -le $mtime) { $best = $rel } }
+        if (-not $best) { return $null }
+        return ($best.tag_name -replace '^[vV]\.?', '').Trim()
+    } catch { return $null }
+}
+
 function Get-LocalInfo($entry) {
     $info = [pscustomobject]@{ Version = $null; File = ''; Note = '' }
     if ([string]::IsNullOrWhiteSpace($entry.Folder)) { $info.Note = 'sin carpeta'; return $info }
@@ -410,6 +428,12 @@ function Get-LocalInfo($entry) {
     foreach ($f in $files) {
         $v = Get-VersionFromFileName -Id $entry.Id -Name $f.Name
         if ($v -and (-not $best -or (Compare-Versions $v $best) -gt 0)) { $best = $v; $bestFile = $f.Name }
+    }
+    if (-not $best -and $entry.Id -eq 'psiphon') {
+        foreach ($f in ($files | Sort-Object Length -Descending)) {
+            $v = Get-PsiphonLocalVersion $f.FullName
+            if ($v) { $best = $v; $bestFile = $f.Name; break }
+        }
     }
     if (-not $best) {
         foreach ($f in ($files | Sort-Object Length -Descending)) {
@@ -893,6 +917,24 @@ function Show-Summary($data, [string]$reportPath) {
     [void]$form.ShowDialog()
 }
 
+function Start-SummaryWindow($data, [string]$reportPath) {
+    $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('pagescan_gui_' + [guid]::NewGuid().ToString('N') + '.json')
+    $payload = [ordered]@{
+        Items = @($data.Items | ForEach-Object {
+            [ordered]@{ Id = $_.Id; Name = $_.Name; Group = $_.Group; Local = $_.Local; Web = $_.Web; Url = $_.Url; File = $_.File; Revisar = $_.Revisar; Note = $_.Note; Status = $_.Status; Action = $_.Action }
+        })
+        Curiosear = @($data.Curiosear | ForEach-Object { [ordered]@{ id = $_.id; nombre = $_.nombre; url = $_.url } })
+        Mode      = $data.Mode
+        Source    = $data.Source
+        Generated = $data.Generated
+        Push      = $data.Push
+        ReportPath = $reportPath
+    }
+    [System.IO.File]::WriteAllText($tmp, ($payload | ConvertTo-Json -Depth 6), (New-Object System.Text.UTF8Encoding($false)))
+    $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    Start-Process -FilePath $ps -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', "`"$PSCommandPath`"", '-GuiFile', "`"$tmp`"") -WindowStyle Hidden
+}
+
 # ============================================================
 #  Deteccion de la PC recolectora (MachineGuid / serial de volumen)
 # ============================================================
@@ -919,6 +961,17 @@ function Resolve-Mode([string]$requested) {
 # ============================================================
 #  Main
 # ============================================================
+if ($GuiFile) {
+    try {
+        $payload = Get-Content -LiteralPath $GuiFile -Raw -Encoding UTF8 | ConvertFrom-Json
+        Remove-Item -LiteralPath $GuiFile -Force -ErrorAction SilentlyContinue
+        Show-Summary $payload ([string]$payload.ReportPath)
+    } catch {
+        try { [void][System.Windows.Forms.MessageBox]::Show("PageScan: $($_.Exception.Message)", 'Error', 'OK', 'Error') } catch {}
+    }
+    exit 0
+}
+
 if (-not (Test-Path -LiteralPath $PagesPath)) {
     Write-Host "No encuentro $PagesPath" -ForegroundColor Red
     exit 1
@@ -961,5 +1014,5 @@ try {
 }
 
 if (-not $NoWindow) {
-    Show-Summary $data $reportPath
+    Start-SummaryWindow $data $reportPath
 }
