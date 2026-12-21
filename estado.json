@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-21T18:29:34",
+    "generado":  "2026-12-21T18:46:37",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -247,10 +247,10 @@
                           "id":  "filezilla-server",
                           "nombre":  "FileZilla Server",
                           "grupo":  "Instalados",
-                          "local":  "1.13.1",
+                          "local":  "1.13.2",
                           "web":  "1.13.2",
                           "url":  "https://filezilla-project.org/download.php?type=server",
-                          "archivo":  "FileZilla_Server_1.13.1_win64-setup.exe.zip",
+                          "archivo":  "FileZilla_Server_1.13.2_win64-setup.exe",
                           "revisar":  false,
                           "nota":  ""
                       },
