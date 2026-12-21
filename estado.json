@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-21T18:53:38",
+    "generado":  "2026-12-21T19:00:02",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -317,17 +317,6 @@
                           "web":  "17.0.0",
                           "url":  "https://copyq.net/#download",
                           "archivo":  "copyq-17.0.0-portable.zip",
-                          "revisar":  false,
-                          "nota":  ""
-                      },
-                      {
-                          "id":  "psiphon",
-                          "nombre":  "Psiphon 3",
-                          "grupo":  "Instalados",
-                          "local":  "189",
-                          "web":  "189",
-                          "url":  "https://psiphon.ca/es/download.html",
-                          "archivo":  "psiphon3.exe",
                           "revisar":  false,
                           "nota":  ""
                       },
