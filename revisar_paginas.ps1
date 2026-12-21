@@ -161,6 +161,7 @@ function Compare-Versions([string]$a, [string]$b) {
 #  Fuentes web
 # ============================================================
 function Get-WingetVersion([string]$id) {
+    $ErrorActionPreference = 'Continue'
     $out = & winget show --id $id --exact --source winget --disable-interactivity --accept-source-agreements 2>$null | Out-String
     if (-not $out) { return $null }
     $m = [regex]::Match($out, '(?m)^\s*(?:Version|Versi[oó]n)\s*:\s*(\S+)\s*$')
@@ -429,6 +430,7 @@ function Get-LocalInfo($entry) {
 #  Recoleccion (PC recolectora)
 # ============================================================
 function Invoke-GitPush([string]$message) {
+    $ErrorActionPreference = 'Continue'
     $res = [pscustomobject]@{ Ok = $false; Msg = '' }
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) { $res.Msg = 'git no esta instalado'; return $res }
     $oldPrompt = $env:GIT_TERMINAL_PROMPT
@@ -536,7 +538,7 @@ function Invoke-Collector {
         })
         curiosear = @($curiosear)
     }
-    [System.IO.File]::WriteAllText($StatePath, ($doc | ConvertTo-Json -Depth 6), (New-Object System.Text.UTF8Encoding($true)))
+    [System.IO.File]::WriteAllText($StatePath, ($doc | ConvertTo-Json -Depth 6), (New-Object System.Text.UTF8Encoding($false)))
 
     $push = [pscustomobject]@{ Ok = $true; Msg = ''; Skipped = $true }
     if (-not $NoPush -and $Cfg.git_push) {
