@@ -1,0 +1,53 @@
+# ============================================================
+#  paginas.txt - programas, carpetas y fuentes de PageScan
+# ------------------------------------------------------------
+#  Formato (7 columnas separadas por |):
+#    id | nombre | grupo | carpeta | filtro | fuente | url
+#
+#  id       clave en estado.json (no cambiar una vez publicado)
+#  grupo    Instalados / No instalados / Curiosear
+#  carpeta  carpeta con los instaladores (solo se mira la raiz)
+#  filtro   regex sobre el nombre de fichero (vacio = todos)
+#  fuente   winget:ID | choco:ID | github:owner/repo | uptodown:URL
+#           url:URL;REGEX | browse
+#  url      pagina de descarga que se abre en la PC de descarga
+# ============================================================
+
+# ---------- Instalados ----------
+notepad++|Notepad++|Instalados|D:\software\.notepad ++|(?i)^npp\.|winget:Notepad++.Notepad++|https://notepad-plus-plus.org/downloads/
+vscode|VS Code|Instalados|D:\software\.vscode|(?i)^VSCodeUserSetup|winget:Microsoft.VisualStudioCode|https://code.visualstudio.com/updates/
+winscp|WinSCP|Instalados|D:\software\.winscp|(?i)^WinSCP-\d|winget:WinSCP.WinSCP|https://winscp.net/eng/download.php
+7-zip|7-Zip|Instalados|D:\software\.7z|(?i)^7z\d{4}|winget:7zip.7zip|https://www.7-zip.org/
+greenshot|Greenshot|Instalados|D:\software\.greenshot|(?i)^Greenshot-INSTALLER|winget:Greenshot.Greenshot|https://getgreenshot.org/downloads/
+firefox|Firefox|Instalados|D:\software\.firefox|(?i)^Firefox Setup|winget:Mozilla.Firefox|https://www.firefox.com/es-ES/download/all/desktop-release/win64/es-ES/
+git|Git|Instalados|D:\software\.git|(?i)^Git-\d|winget:Git.Git|https://git-scm.com/downloads/win
+tortoisegit|TortoiseGit|Instalados|D:\software\.tortoisegit|(?i)^TortoiseGit-\d|url:https://tortoisegit.org/download/;Download TortoiseGit\s+(\d+(?:\.\d+)+)|https://tortoisegit.org/download/
+potplayer|PotPlayer|Instalados|D:\software\.potplayer|(?i)^PotPlayerSetup|winget:Daum.PotPlayer|https://t1.daumcdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html
+putty|PuTTY|Instalados|D:\software\.putty|(?i)^putty-|winget:PuTTY.PuTTY|https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+everything|Everything|Instalados|D:\software\.everything|(?i)^Everything-|winget:voidtools.Everything|https://www.voidtools.com/es-es/
+virtualbox|VirtualBox|Instalados|D:\software\.virtualbox|(?i)^virtualbox-|uptodown:https://virtualbox.uptodown.com/windows|https://virtualbox.uptodown.com/windows
+rufus|Rufus|Instalados|D:\software\.rufus|(?i)^rufus-|winget:Rufus.Rufus|https://rufus.ie/es/
+ventoy|Ventoy|Instalados|D:\software\.ventoy|(?i)^ventoy-|winget:Ventoy.Ventoy|https://www.ventoy.net/en/download.html
+smadav|Smadav|Instalados|D:\software\.antivirus\smadav|(?i)^smadav\d|url:https://www.smadav.net/;Smadav\s+(\d{4})\s+Rev\.?\s*([\d.]+)|https://www.smadav.net/
+vlc|VLC|Instalados|D:\software\.vlc|(?i)^vlc-|winget:VideoLAN.VLC|https://www.videolan.org/vlc/
+screentogif|ScreenToGif|Instalados|D:\software\.ScreenToGif|(?i)^ScreenToGif[.\-]|winget:NickeManarin.ScreenToGif|https://www.screentogif.com/
+simplewall|simplewall|Instalados|D:\software\.simplewall|(?i)^simplewall-|github:henrypp/simplewall|https://github.com/henrypp/simplewall/releases
+xampp|XAMPP|Instalados|D:\software\.xampp|(?i)^xampp-|url:https://www.apachefriends.org/es/download.html;(?is)XAMPP para.*?<span>([^<]+)</span>|https://www.apachefriends.org/es/download.html
+telegram|Telegram|Instalados|D:\software\.telegram|(?i)^Telegram\.exe$|winget:Telegram.TelegramDesktop|https://desktop.telegram.org/?setln=es
+timesynctool|NetTime (TimeSyncTool)|Instalados|D:\software\.NetTime|(?i)^NetTimeSetup|url:http://www.timesynctool.com/;Version\s+(\d+(?:\.\d+)+(?:\s+Alpha\s+\d+)?)|http://www.timesynctool.com/
+filezilla|FileZilla Client|Instalados|D:\software\.filezilla|(?i)^FileZilla_3\.|uptodown:https://filezilla.uptodown.com/windows|https://filezilla.uptodown.com/windows
+filezilla-server|FileZilla Server|Instalados|D:\software\.filezilla|(?i)^FileZilla_Server_|choco:filezilla.server|https://filezilla-project.org/download.php?type=server
+fxsound|FxSound|Instalados|D:\software\.fxsound|(?i)^fxsound_setup-|winget:FxSound.FxSound|https://www.fxsound.com/download
+sumatrapdf|SumatraPDF|Instalados|D:\software\.sumatraPDF|(?i)^SumatraPDF-|winget:SumatraPDF.SumatraPDF|https://www.sumatrapdfreader.org/downloadafter
+tightvnc|TightVNC|Instalados|D:\software\.TightVNC|(?i)^tightvnc-|url:https://www.tightvnc.com/download.php;TightVNC\s+(\d+(?:\.\d+)+)|https://www.tightvnc.com/download.php
+handbrake|HandBrake|Instalados|D:\software\.convertidores\HandBrake|(?i)^HandBrake-|winget:HandBrake.HandBrake|https://handbrake.fr/
+scrcpy|scrcpy|Instalados|D:\software\.scrcpy|(?i)^scrcpy-|winget:Genymobile.scrcpy|https://scrcpy.org/download/
+copyq|CopyQ|Instalados|D:\software\.copyq|(?i)^copyq-|winget:hluk.CopyQ|https://copyq.net/#download
+
+# ---------- No instalados (copia archivada, se revisa igual) ----------
+bootstrap|Bootstrap|No instalados|D:\software\.bootstrap|(?i)^bootstrap-|github:twbs/bootstrap|https://getbootstrap.com/
+proxmox|Proxmox VE|No instalados|D:\isos\proxmox|(?i)^proxmox-ve_|url:https://www.proxmox.com/en/downloads;Proxmox VE\s+(\d+(?:\.\d+)+)|https://www.proxmox.com/en/downloads
+pfsense|pfSense (Netgate)|No instalados|D:\isos\pfsense|(?i)^pfSense-|url:https://www.pfsense.org/download/;Version:\s*(\d+(?:\.\d+)+)(?:\s*(BETA))?|https://www.pfsense.org/download/
+
+# ---------- Curiosear (no se verifica) ----------
+filehorse|Filehorse|Curiosear|||browse|https://www.filehorse.com/es/

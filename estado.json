@@ -1,0 +1,364 @@
+﻿{
+    "generado":  "2026-12-21T18:21:39",
+    "programas":  [
+                      {
+                          "id":  "notepad++",
+                          "nombre":  "Notepad++",
+                          "grupo":  "Instalados",
+                          "local":  "8.9.9.1",
+                          "web":  "8.9.9.1",
+                          "url":  "https://notepad-plus-plus.org/downloads/",
+                          "archivo":  "npp.8.9.9.1.Installer.x32.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "vscode",
+                          "nombre":  "VS Code",
+                          "grupo":  "Instalados",
+                          "local":  "1.151.1",
+                          "web":  "1.151.1",
+                          "url":  "https://code.visualstudio.com/updates/",
+                          "archivo":  "VSCodeUserSetup-x64-1.151.1.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "winscp",
+                          "nombre":  "WinSCP",
+                          "grupo":  "Instalados",
+                          "local":  "6.7.2",
+                          "web":  "6.7.2",
+                          "url":  "https://winscp.net/eng/download.php",
+                          "archivo":  "WinSCP-6.7.2-Setup.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "7-zip",
+                          "nombre":  "7-Zip",
+                          "grupo":  "Instalados",
+                          "local":  "26.06",
+                          "web":  "26.06",
+                          "url":  "https://www.7-zip.org/",
+                          "archivo":  "7z2606-x32.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "greenshot",
+                          "nombre":  "Greenshot",
+                          "grupo":  "Instalados",
+                          "local":  "1.3.328",
+                          "web":  "1.3.328",
+                          "url":  "https://getgreenshot.org/downloads/",
+                          "archivo":  "Greenshot-INSTALLER-1.3.328-RELEASE.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "firefox",
+                          "nombre":  "Firefox",
+                          "grupo":  "Instalados",
+                          "local":  "162.0.1",
+                          "web":  "162.0.1",
+                          "url":  "https://www.firefox.com/es-ES/download/all/desktop-release/win64/es-ES/",
+                          "archivo":  "Firefox Setup 162.0.1.x32.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "git",
+                          "nombre":  "Git",
+                          "grupo":  "Instalados",
+                          "local":  "2.56.1.2",
+                          "web":  "2.56.1.2",
+                          "url":  "https://git-scm.com/downloads/win",
+                          "archivo":  "Git-2.56.1.2-64-bit.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "tortoisegit",
+                          "nombre":  "TortoiseGit",
+                          "grupo":  "Instalados",
+                          "local":  "2.19.1.0",
+                          "web":  "2.19.3.0",
+                          "url":  "https://tortoisegit.org/download/",
+                          "archivo":  "TortoiseGit-2.19.1.0-64bit.msi.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "potplayer",
+                          "nombre":  "PotPlayer",
+                          "grupo":  "Instalados",
+                          "local":  "26.10.21.0",
+                          "web":  "26.10.21.0",
+                          "url":  "https://t1.daumcdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html",
+                          "archivo":  "PotPlayerSetup.x32.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "putty",
+                          "nombre":  "PuTTY",
+                          "grupo":  "Instalados",
+                          "local":  "0.85",
+                          "web":  "0.85.0.0",
+                          "url":  "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+                          "archivo":  "putty-0.85-installer.x32.msi.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "everything",
+                          "nombre":  "Everything",
+                          "grupo":  "Instalados",
+                          "local":  "1.4.1.1032",
+                          "web":  "1.4.1.1032",
+                          "url":  "https://www.voidtools.com/es-es/",
+                          "archivo":  "Everything-1.4.1.1032.x64-Setup.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "virtualbox",
+                          "nombre":  "VirtualBox",
+                          "grupo":  "Instalados",
+                          "local":  "7.2.22",
+                          "web":  "7.2.22",
+                          "url":  "https://virtualbox.uptodown.com/windows",
+                          "archivo":  "VirtualBox-7.2.22-175245-Win.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "rufus",
+                          "nombre":  "Rufus",
+                          "grupo":  "Instalados",
+                          "local":  "4.16",
+                          "web":  "4.16",
+                          "url":  "https://rufus.ie/es/",
+                          "archivo":  "rufus-4.16p.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "ventoy",
+                          "nombre":  "Ventoy",
+                          "grupo":  "Instalados",
+                          "local":  "1.1.18",
+                          "web":  "1.1.18",
+                          "url":  "https://www.ventoy.net/en/download.html",
+                          "archivo":  "ventoy-1.1.18-windows.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "smadav",
+                          "nombre":  "Smadav",
+                          "grupo":  "Instalados",
+                          "local":  "2026.16.0",
+                          "web":  "2026.16.0",
+                          "url":  "https://www.smadav.net/",
+                          "archivo":  "smadav2026rev160.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "vlc",
+                          "nombre":  "VLC",
+                          "grupo":  "Instalados",
+                          "local":  "3.0.24",
+                          "web":  "3.0.24",
+                          "url":  "https://www.videolan.org/vlc/",
+                          "archivo":  "vlc-3.0.24-win64.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "screentogif",
+                          "nombre":  "ScreenToGif",
+                          "grupo":  "Instalados",
+                          "local":  "2.43.1",
+                          "web":  "2.43.2",
+                          "url":  "https://www.screentogif.com/",
+                          "archivo":  "ScreenToGif.2.43.1.Portable.x64.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "simplewall",
+                          "nombre":  "simplewall",
+                          "grupo":  "Instalados",
+                          "local":  "3.9.3",
+                          "web":  "3.9.3",
+                          "url":  "https://github.com/henrypp/simplewall/releases",
+                          "archivo":  "simplewall-3.9.3-setup.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "xampp",
+                          "nombre":  "XAMPP",
+                          "grupo":  "Instalados",
+                          "local":  "8.6.1",
+                          "web":  "8.6.1",
+                          "url":  "https://www.apachefriends.org/es/download.html",
+                          "archivo":  "xampp-windows-x64-8.6.1-0-VS18-installer.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "telegram",
+                          "nombre":  "Telegram",
+                          "grupo":  "Instalados",
+                          "local":  "7.5.2.0",
+                          "web":  "7.5.3",
+                          "url":  "https://desktop.telegram.org/?setln=es",
+                          "archivo":  "Telegram.exe",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "timesynctool",
+                          "nombre":  "NetTime (TimeSyncTool)",
+                          "grupo":  "Instalados",
+                          "local":  "3.20 Alpha 3",
+                          "web":  "3.20 Alpha 3",
+                          "url":  "http://www.timesynctool.com/",
+                          "archivo":  "NetTimeSetup-320a3.7z",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "filezilla",
+                          "nombre":  "FileZilla Client",
+                          "grupo":  "Instalados",
+                          "local":  "3.72.1",
+                          "web":  "3.72.1",
+                          "url":  "https://filezilla.uptodown.com/windows",
+                          "archivo":  "FileZilla_3.72.1_win64_sponsored2-setup.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "filezilla-server",
+                          "nombre":  "FileZilla Server",
+                          "grupo":  "Instalados",
+                          "local":  "1.13.1",
+                          "web":  "1.13.2",
+                          "url":  "https://filezilla-project.org/download.php?type=server",
+                          "archivo":  "FileZilla_Server_1.13.1_win64-setup.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "fxsound",
+                          "nombre":  "FxSound",
+                          "grupo":  "Instalados",
+                          "local":  "1.2.16.0",
+                          "web":  "1.2.18.0",
+                          "url":  "https://www.fxsound.com/download",
+                          "archivo":  "fxsound_setup-1.2.16.0.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "sumatrapdf",
+                          "nombre":  "SumatraPDF",
+                          "grupo":  "Instalados",
+                          "local":  "3.6.1",
+                          "web":  "3.6.1",
+                          "url":  "https://www.sumatrapdfreader.org/downloadafter",
+                          "archivo":  "SumatraPDF-3.6.1.x32-install.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "tightvnc",
+                          "nombre":  "TightVNC",
+                          "grupo":  "Instalados",
+                          "local":  "4.1.0",
+                          "web":  "4.1.0",
+                          "url":  "https://www.tightvnc.com/download.php",
+                          "archivo":  "tightvnc-4.1.0-x32.msi.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "handbrake",
+                          "nombre":  "HandBrake",
+                          "grupo":  "Instalados",
+                          "local":  "1.11.2",
+                          "web":  "1.12.0",
+                          "url":  "https://handbrake.fr/",
+                          "archivo":  "HandBrake-1.11.2-x86_64-Win_GUI.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "scrcpy",
+                          "nombre":  "scrcpy",
+                          "grupo":  "Instalados",
+                          "local":  "5.0.1",
+                          "web":  "5.0.1",
+                          "url":  "https://scrcpy.org/download/",
+                          "archivo":  "scrcpy-win64-v5.0.1-orig.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "copyq",
+                          "nombre":  "CopyQ",
+                          "grupo":  "Instalados",
+                          "local":  "17.0.0",
+                          "web":  "17.0.0",
+                          "url":  "https://copyq.net/#download",
+                          "archivo":  "copyq-17.0.0-portable.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "bootstrap",
+                          "nombre":  "Bootstrap",
+                          "grupo":  "No instalados",
+                          "local":  "6.0.0-alpha.2",
+                          "web":  "6.0.0-alpha.2",
+                          "url":  "https://getbootstrap.com/",
+                          "archivo":  "bootstrap-6.0.0-alpha.2-dist.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "proxmox",
+                          "nombre":  "Proxmox VE",
+                          "grupo":  "No instalados",
+                          "local":  "9.3",
+                          "web":  "9.3",
+                          "url":  "https://www.proxmox.com/en/downloads",
+                          "archivo":  "proxmox-ve_9.3-1.iso",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "pfsense",
+                          "nombre":  "pfSense (Netgate)",
+                          "grupo":  "No instalados",
+                          "local":  "26.10-BETA",
+                          "web":  "26.10.BETA",
+                          "url":  "https://www.pfsense.org/download/",
+                          "archivo":  "pfSense-netgate-installer-26.10-BETA-amd64-20261214-2139.iso",
+                          "revisar":  false,
+                          "nota":  ""
+                      }
+                  ],
+    "curiosear":  [
+                      {
+                          "id":  "filehorse",
+                          "nombre":  "Filehorse",
+                          "url":  "https://www.filehorse.com/es/"
+                      }
+                  ]
+}
