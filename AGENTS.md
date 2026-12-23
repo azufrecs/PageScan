@@ -97,7 +97,10 @@ Reglas de las columnas:
   Sirve para excluir variantes (ej. `(?i)^TortoiseGit-\d` deja fuera el LanguagePack).
 - `fuente`: ver tabla siguiente.
 - `url`: pagina del programa (se abre en "Abrir", "Al dia" y "A revisar").
-- `descarga` (opcional): URL directa de descarga; admite `{web}` para interpolar la version web.
+- `descarga` (opcional): URL directa de descarga; admite `{web}` para interpolar la version web
+  o `re:REGEX` para extraerla (grupo 1, o el match completo si no hay grupo) del contenido de la
+  URL consultada para la version (util cuando el enlace trae la version en el nombre del fichero,
+  ej. N-Studio).
   Si se omite, el recolector la resuelve segun la fuente: `winget` usa la URL del instalador de
   winget, `github` usa el asset `.exe`/`.msi` de la release, `url`/`uptodown` usa la misma URL
   consultada para leer la version y `choco` cae a la columna `url`. Se guarda en `estado.json`
@@ -121,6 +124,8 @@ Notas:
   estables (ej. TortoiseGit, TightVNC, FxSound: su release `latest` es la estable que ofrece la web).
 - Para `url:` sobre una API JSON, el regex se aplica al texto crudo (ej. FxSound:
   `"name"\s*:\s*"Version\s+(\d+(?:\.\d+)+)"` sobre `/releases/latest`).
+- N-Studio usa la API `https://api.nicke.tech/v1/downloads/latest?product=n-studio&includeBinaries=true`:
+  version en `"version"` y descarga `re:` del `"fileName"` MSIX x64 -> `"downloadUrl"`.
 - En regex de HTML usa `(?is)` si el texto esta en varias lineas.
 - Para listas de versiones en una sola etiqueta (ej. XAMPP `8.2.37, 8.3.38 & 8.6.1`) el motor separa
   por `, ; &` y se queda con la mayor.
@@ -208,6 +213,8 @@ commit `estado.json yyyy-MM-dd HH:mm`, `git push -u origin main`; si la rama no 
 - `paginas.txt`: una linea por programa, 7 columnas obligatorias + 8a `descarga` opcional, `#` para comentarios. Menos de 7 columnas se ignora con warning.
 - FxSound: winget publicaba 1.2.18.0 (Beta) mientras la web descarga la release `latest` (1.2.16.0);
   por eso su fuente es la API `/releases/latest` y su `descarga` apunta al asset de esa release.
+- N-Studio: la descarga oficial x64 actual es MSIX (`N-Studio_Free_<ver>_Package_x64.msix`); la
+  columna `descarga` la extrae del JSON con `re:` para no quedar atada a una version fija.
 - Filtros: excluir variantes (LanguagePack de TortoiseGit, Extension_Pack de VirtualBox, `td-portable`, etc.)
   o la version local saldra mal.
 - Los ficheros `psiphon3.exe`/`psiphon3.exe.orig` no deben agregarse al repo.

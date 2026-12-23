@@ -11,7 +11,8 @@
 #  fuente   winget:ID | choco:ID | github:owner/repo | uptodown:URL
 #           url:URL;REGEX | browse
 #  url      pagina del programa (se abre en "Abrir" / "Al dia" / "A revisar")
-#  descarga (opcional) URL directa de descarga; acepta {web} para la version web.
+#  descarga (opcional) URL directa de descarga; acepta {web} para la version web
+#           o re:REGEX para extraerla (grupo 1) del contenido de la URL consultada.
 #           Si se omite, el recolector la resuelve segun la fuente:
 #             winget -> URL del instalador de winget
 #             github -> asset .exe/.msi de la release
@@ -52,6 +53,7 @@ scrcpy|scrcpy|Instalados|D:\software\.scrcpy|(?i)^scrcpy-|winget:Genymobile.scrc
 copyq|CopyQ|Instalados|D:\software\.copyq|(?i)^copyq-|winget:hluk.CopyQ|https://copyq.net/#download
 antrenamer|Ant Renamer|Instalados|D:\software\.antrenamer|(?i)^antrenamer|url:https://www.antp.be/software/renamer/download;Version\s+(\d+(?:\.\d+)+)|https://www.antp.be/software/renamer|https://update.antp.be/renamer/antrenamer2_install.exe
 localsend|LocalSend|Instalados|D:\software\.localsend|(?i)^LocalSend-|github:localsend/localsend|https://localsend.org/es/download
+n-studio|N-Studio|Instalados|D:\software\.n-studio|(?i)^N-Studio|url:https://api.nicke.tech/v1/downloads/latest?product=n-studio&includeBinaries=true;"version"\s*:\s*"([^"]+)"|https://nicke.tech/n-studio?migrated=true|re:(?s)"fileName"\s*:\s*"N-Studio_Free_[^"]*Package_x64\.msix"\s*,[^}]*?"downloadUrl"\s*:\s*"([^"]+)"
 
 # ---------- No instalados (copia archivada, se revisa igual) ----------
 bootstrap|Bootstrap|No instalados|D:\software\.bootstrap|(?i)^bootstrap-|github:twbs/bootstrap|https://getbootstrap.com/

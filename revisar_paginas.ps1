@@ -228,11 +228,10 @@ function Get-UptodownVersion([string]$url) {
     return $best
 }
 
-function Get-UrlVersion([string]$url, [string]$pattern) {
-    if (-not $pattern) { return $null }
-    $r = Invoke-Web $url
+function Get-UrlVersionFromContent([string]$content, [string]$pattern) {
+    if (-not $pattern -or $null -eq $content) { return $null }
     $vals = @()
-    foreach ($m in [regex]::Matches($r.Content, $pattern)) {
+    foreach ($m in [regex]::Matches($content, $pattern)) {
         if ($m.Groups.Count -gt 1) {
             $v = (($m.Groups | Select-Object -Skip 1 | Where-Object { $_.Success } | ForEach-Object { $_.Value.Trim() }) -join '.').Trim('.')
         } else {
@@ -252,6 +251,12 @@ function Get-UrlVersion([string]$url, [string]$pattern) {
     $best = $null
     foreach ($v in $vals) { if (-not $best -or (Compare-Versions $v $best) -gt 0) { $best = $v } }
     return $best
+}
+
+function Get-UrlVersion([string]$url, [string]$pattern) {
+    if (-not $pattern) { return $null }
+    $r = Invoke-Web $url
+    return Get-UrlVersionFromContent $r.Content $pattern
 }
 
 function Parse-Source([string]$src) {
@@ -277,6 +282,7 @@ function Parse-Source([string]$src) {
 
 function Get-WebInfo($entry) {
     $res = [pscustomobject]@{ Version = $null; Download = $null }
+    $sourceContent = $null
     switch ($entry.Source.Type) {
         'winget' {
             $i = Get-WingetInfo $entry.Source.Arg
@@ -288,11 +294,33 @@ function Get-WebInfo($entry) {
             $res.Version = $i.Version; $res.Download = $i.Download
         }
         'uptodown' { $res.Version = Get-UptodownVersion $entry.Source.Url }
-        'url'      { $res.Version = Get-UrlVersion      $entry.Source.Url $entry.Source.Arg }
+        'url' {
+            if ($entry.Source.Url -and ($entry.Source.Arg -or $entry.DownloadUrl -match '^(?i)re:')) {
+                $sourceContent = (Invoke-Web $entry.Source.Url).Content
+                $res.Version = Get-UrlVersionFromContent $sourceContent $entry.Source.Arg
+            }
+        }
     }
     if ($entry.DownloadUrl) {
         $dl = $entry.DownloadUrl
-        if ($res.Version) { $dl = $dl.Replace('{web}', $res.Version).Replace('{version}', $res.Version) }
+        if ($dl -match '^(?i)re:(.+)$') {
+            $rx = $Matches[1]
+            $content = $sourceContent
+            if ($null -eq $content) {
+                $u = if ($entry.Source.Url) { $entry.Source.Url } else { $entry.Url }
+                if ($u) { $content = (Invoke-Web $u).Content }
+            }
+            $dl = $null
+            if ($content) {
+                $m = [regex]::Match($content, $rx)
+                if ($m.Success) {
+                    if ($m.Groups.Count -gt 1 -and $m.Groups[1].Success) { $dl = $m.Groups[1].Value.Trim() }
+                    else { $dl = $m.Value.Trim() }
+                }
+            }
+        } elseif ($res.Version) {
+            $dl = $dl.Replace('{web}', $res.Version).Replace('{version}', $res.Version)
+        }
         $res.Download = $dl
     } elseif (-not $res.Download) {
         if (($entry.Source.Type -eq 'url' -or $entry.Source.Type -eq 'uptodown') -and $entry.Source.Url) {
