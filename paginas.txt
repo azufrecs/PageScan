@@ -54,6 +54,8 @@ copyq|CopyQ|Instalados|D:\software\.copyq|(?i)^copyq-|winget:hluk.CopyQ|https://
 antrenamer|Ant Renamer|Instalados|D:\software\.antrenamer|(?i)^antrenamer|url:https://www.antp.be/software/renamer/download;Version\s+(\d+(?:\.\d+)+)|https://www.antp.be/software/renamer|https://update.antp.be/renamer/antrenamer2_install.exe
 localsend|LocalSend|Instalados|D:\software\.localsend|(?i)^LocalSend-|github:localsend/localsend|https://localsend.org/es/download
 n-studio|N-Studio|Instalados|D:\software\.n-studio|(?i)^N-Studio|url:https://api.nicke.tech/v1/downloads/latest?product=n-studio&includeBinaries=true;"version"\s*:\s*"([^"]+)"|https://nicke.tech/n-studio?migrated=true|re:(?s)"fileName"\s*:\s*"N-Studio_Free_[^"]*Package_x64\.msix"\s*,[^}]*?"downloadUrl"\s*:\s*"([^"]+)"
+opencode-terminal|OpenCode Terminal|Instalados|D:\software\.opencode_install\terminal|(?i)^opencode-windows-x64(?:-baseline)?\.zip$|url:https://api.github.com/repos/anomalyco/opencode/releases/latest;"tag_name"\s*:\s*"v?([^"]+)"|https://github.com/anomalyco/opencode/releases|https://github.com/anomalyco/opencode/releases/download/v{web}/opencode-windows-x64.zip
+opencode-windows|OpenCode Windows|Instalados|D:\software\.opencode_install\windows|(?i)^opencode-desktop-win-x64\.exe$|url:https://api.github.com/repos/anomalyco/opencode/releases/latest;"tag_name"\s*:\s*"v?([^"]+)"|https://github.com/anomalyco/opencode/releases|https://github.com/anomalyco/opencode/releases/download/v{web}/opencode-desktop-win-x64.exe
 
 # ---------- No instalados (copia archivada, se revisa igual) ----------
 bootstrap|Bootstrap|No instalados|D:\software\.bootstrap|(?i)^bootstrap-|github:twbs/bootstrap|https://getbootstrap.com/

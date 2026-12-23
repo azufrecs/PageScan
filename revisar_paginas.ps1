@@ -487,6 +487,38 @@ function Get-PsiphonLocalVersion([string]$path) {
     } catch { return $null }
 }
 
+$script:OpenCodeReleasesCache = $null
+function Get-OpenCodeReleases {
+    if ($null -eq $script:OpenCodeReleasesCache) {
+        $script:OpenCodeReleasesCache = @(Invoke-RestMethod -Uri 'https://api.github.com/repos/anomalyco/opencode/releases?per_page=100' -TimeoutSec 30 `
+            -Headers @{ 'User-Agent' = 'PageScan'; 'Accept' = 'application/vnd.github+json' })
+    }
+    return $script:OpenCodeReleasesCache
+}
+
+function Get-OpenCodeTerminalVersion([string]$path) {
+    # Los zip de OpenCode terminal no llevan la version en el nombre y el opencode.exe
+    # embebido reporta la version de Bun (1.4.4); se identifica por SHA-256 contra los assets.
+    try {
+        $name = [System.IO.Path]::GetFileName($path)
+        $size = (Get-Item -LiteralPath $path).Length
+        $sha = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLower()
+        foreach ($rel in (Get-OpenCodeReleases)) {
+            if (-not $rel.tag_name -or $rel.draft -or $rel.prerelease) { continue }
+            if ($rel.tag_name -notmatch '^v\d') { continue }
+            foreach ($a in @($rel.assets)) {
+                if ($a.name -ne $name) { continue }
+                if ($a.size -and [int64]$a.size -ne $size) { continue }
+                $digest = ([string]$a.digest) -replace '^(?i)sha256:', ''
+                if ($digest -and $digest.ToLower() -eq $sha) {
+                    return ($rel.tag_name -replace '^[vV]\.?', '').Trim()
+                }
+            }
+        }
+    } catch { }
+    return $null
+}
+
 function Get-LocalInfo($entry) {
     $info = [pscustomobject]@{ Version = $null; File = ''; Note = '' }
     if ([string]::IsNullOrWhiteSpace($entry.Folder)) { $info.Note = 'sin carpeta'; return $info }
@@ -509,6 +541,20 @@ function Get-LocalInfo($entry) {
         foreach ($f in ($files | Sort-Object Length -Descending)) {
             $v = Get-PsiphonLocalVersion $f.FullName
             if ($v) { $best = $v; $bestFile = $f.Name; break }
+        }
+    }
+    if (-not $best -and $entry.Id -eq 'opencode-terminal') {
+        # Normal y baseline deben estar en la misma version: se toma la menor de las dos.
+        $min = $null
+        foreach ($f in ($files | Sort-Object Name)) {
+            $v = Get-OpenCodeTerminalVersion $f.FullName
+            if (-not $v) { $min = $null; $bestFile = $f.Name; break }
+            if (-not $min -or (Compare-Versions $v $min) -lt 0) { $min = $v; $bestFile = $f.Name }
+        }
+        if ($min) { $best = $min }
+        else {
+            $info.Note = 'no se pudo identificar la version del zip (hash sin coincidencia)'
+            return $info
         }
     }
     if (-not $best) {

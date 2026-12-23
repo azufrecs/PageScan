@@ -126,6 +126,9 @@ Notas:
   `"name"\s*:\s*"Version\s+(\d+(?:\.\d+)+)"` sobre `/releases/latest`).
 - N-Studio usa la API `https://api.nicke.tech/v1/downloads/latest?product=n-studio&includeBinaries=true`:
   version en `"version"` y descarga `re:` del `"fileName"` MSIX x64 -> `"downloadUrl"`.
+- OpenCode (terminal y windows) usa `https://api.github.com/repos/anomalyco/opencode/releases/latest`
+  con regex `"tag_name"\s*:\s*"v?([^"]+)"` y descarga `v{web}/<asset>`. No usar `github:anomalyco/opencode`:
+  el repo publica prereleases `cli-rs-v...` como releases mas recientes y `github:` las incluiria.
 - En regex de HTML usa `(?is)` si el texto esta en varias lineas.
 - Para listas de versiones en una sola etiqueta (ej. XAMPP `8.2.37, 8.3.38 & 8.6.1`) el motor separa
   por `, ; &` y se queda con la mayor.
@@ -142,6 +145,14 @@ Notas:
    - `7-zip`: `7z2606` -> `26.06`
    - `smadav`: `smadav2026rev160` -> `2026.16.0`
    - `timesynctool`: `NetTimeSetup-320a3` -> `3.20 Alpha 3`
+   En `Get-LocalInfo`, casos especiales que no salen del nombre:
+   - `psiphon`: compara fecha de publicacion de releases con el mtime del fichero.
+   - `opencode-terminal`: identifica cada zip por SHA-256 contra el `digest` de los assets de
+     `anomalyco/opencode` y toma la **menor** version entre `opencode-windows-x64.zip` y
+     `opencode-windows-x64-baseline.zip` (ambos deben estar al dia). Sus metadatos PE no sirven:
+     el `opencode.exe` de dentro declara la version de Bun (`1.4.4`), no la de OpenCode.
+     El instalador `opencode-desktop-win-x64.exe` si trae `ProductVersion` (ej. `2.6.7`) y usa
+     la deteccion generica por metadatos.
 5. Si ningun nombre trae version, cae a **metadatos** (`Get-VersionFromMetadata`):
    - `.exe`: mayor entre `FileVersion` y `ProductVersion`
    - `.zip`: extrae el `.exe`/`.msi` mas grande a temp y lee sus metadatos
@@ -213,6 +224,10 @@ commit `estado.json yyyy-MM-dd HH:mm`, `git push -u origin main`; si la rama no 
 - `paginas.txt`: una linea por programa, 7 columnas obligatorias + 8a `descarga` opcional, `#` para comentarios. Menos de 7 columnas se ignora con warning.
 - FxSound: winget publicaba 1.2.18.0 (Beta) mientras la web descarga la release `latest` (1.2.16.0);
   por eso su fuente es la API `/releases/latest` y su `descarga` apunta al asset de esa release.
+- OpenCode: los zip de terminal (`D:\software\.opencode_install\terminal`) no llevan version en
+  el nombre y su `opencode.exe` reporta `FileVersion 1.4.4` (Bun); la version real se saca por
+  SHA-256 contra los assets de GitHub. El repo publica prereleases `cli-rs-v...` mas recientes
+  que la estable: usar siempre `/releases/latest`, no `github:`.
 - N-Studio: la descarga oficial x64 actual es MSIX (`N-Studio_Free_<ver>_Package_x64.msix`); la
   columna `descarga` la extrae del JSON con `re:` para no quedar atada a una version fija.
 - Filtros: excluir variantes (LanguagePack de TortoiseGit, Extension_Pack de VirtualBox, `td-portable`, etc.)
