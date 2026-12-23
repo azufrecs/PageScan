@@ -259,8 +259,9 @@
                           "nombre":  "FxSound",
                           "grupo":  "Instalados",
                           "local":  "1.2.16.0",
-                          "web":  "1.2.18.0",
+                          "web":  "1.2.16.0",
                           "url":  "https://www.fxsound.com/download",
+                          "descarga":  "https://github.com/fxsound2/fxsound-app/releases/download/latest/fxsound_setup.exe",
                           "archivo":  "fxsound_setup-1.2.16.0.exe.zip",
                           "revisar":  false,
                           "nota":  ""
