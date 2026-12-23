@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-23T15:42:23",
+    "generado":  "2026-12-23T15:46:18",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -353,13 +353,13 @@
                           "id":  "antrenamer",
                           "nombre":  "Ant Renamer",
                           "grupo":  "Instalados",
-                          "local":  null,
+                          "local":  "2.13.0",
                           "web":  "2.13.0",
                           "url":  "https://www.antp.be/software/renamer",
                           "descarga":  "https://update.antp.be/renamer/antrenamer2_install.exe",
-                          "archivo":  "",
-                          "revisar":  true,
-                          "nota":  "carpeta no encontrada: D:\\software\\.antrenamer"
+                          "archivo":  "antrenamer2_install.zip",
+                          "revisar":  false,
+                          "nota":  ""
                       },
                       {
                           "id":  "localsend",
