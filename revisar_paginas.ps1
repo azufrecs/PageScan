@@ -529,6 +529,20 @@ function Get-LocalInfo($entry) {
 # ============================================================
 #  Recoleccion (PC recolectora)
 # ============================================================
+function Ensure-GitSafeRepo {
+    # Si el proyecto se copio desde otra PC, NTFS conserva el dueño anterior y git
+    # falla con "detected dubious ownership". Se registra la carpeta en safe.directory.
+    $ErrorActionPreference = 'Continue'
+    $probe = (& git -C $Root rev-parse --is-inside-work-tree 2>&1 | Out-String)
+    if ($LASTEXITCODE -ne 0 -and $probe -match 'dubious ownership') {
+        $path = ($Root -replace '\\', '/')
+        $current = @(& git config --global --get-all safe.directory 2>$null)
+        if ($current -notcontains $path) {
+            & git config --global --add safe.directory $path 2>&1 | Out-Null
+        }
+    }
+}
+
 function Invoke-GitPull {
     $ErrorActionPreference = 'Continue'
     $res = [pscustomobject]@{ Ok = $false; Msg = '' }
@@ -537,6 +551,7 @@ function Invoke-GitPull {
     $env:GIT_TERMINAL_PROMPT = '0'
     Push-Location -LiteralPath $Root
     try {
+        Ensure-GitSafeRepo
         $out = (& git pull --ff-only origin main 2>&1 | Out-String)
         if ($LASTEXITCODE -ne 0) {
             $res.Msg = ($out -replace '\s+', ' ').Trim()
@@ -562,6 +577,7 @@ function Invoke-GitPush([string]$message) {
     $env:GIT_TERMINAL_PROMPT = '0'
     Push-Location -LiteralPath $Root
     try {
+        Ensure-GitSafeRepo
         $branch = (& git symbolic-ref --short HEAD 2>$null)
         if ($branch -and $branch.Trim() -ne 'main') { & git branch -M main 2>&1 | Out-Null }
         & git add estado.json 2>&1 | Out-Null
