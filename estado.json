@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-23T15:46:18",
+    "generado":  "2026-12-23T16:04:08",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -382,6 +382,30 @@
                           "url":  "https://nicke.tech/n-studio?migrated=true",
                           "descarga":  "https://api.nicke.tech/v1/downloads/n-studio/1.9.2.0/assets/N-Studio_Free_1.9.2_Package_x64.msix",
                           "archivo":  "N-Studio_Free_1.9.2_Portable_x64.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "opencode-terminal",
+                          "nombre":  "OpenCode Terminal",
+                          "grupo":  "Instalados",
+                          "local":  "2.6.7",
+                          "web":  "2.6.7",
+                          "url":  "https://github.com/anomalyco/opencode/releases",
+                          "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-windows-x64.zip",
+                          "archivo":  "opencode-windows-x64.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "opencode-windows",
+                          "nombre":  "OpenCode Windows",
+                          "grupo":  "Instalados",
+                          "local":  "2.6.7",
+                          "web":  "2.6.7",
+                          "url":  "https://github.com/anomalyco/opencode/releases",
+                          "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-win-x64.exe",
+                          "archivo":  "opencode-desktop-win-x64.exe",
                           "revisar":  false,
                           "nota":  ""
                       },
