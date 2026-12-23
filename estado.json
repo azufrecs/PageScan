@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-21T19:04:56",
+    "generado":  "2026-12-23T15:42:23",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -8,6 +8,7 @@
                           "local":  "8.9.9.1",
                           "web":  "8.9.9.1",
                           "url":  "https://notepad-plus-plus.org/downloads/",
+                          "descarga":  "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
                           "archivo":  "npp.8.9.9.1.Installer.x32.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -19,6 +20,7 @@
                           "local":  "1.151.1",
                           "web":  "1.151.1",
                           "url":  "https://code.visualstudio.com/updates/",
+                          "descarga":  "https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/VSCodeUserSetup-x64-1.151.1.exe",
                           "archivo":  "VSCodeUserSetup-x64-1.151.1.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -30,6 +32,7 @@
                           "local":  "6.7.2",
                           "web":  "6.7.2",
                           "url":  "https://winscp.net/eng/download.php",
+                          "descarga":  "https://sourceforge.net/projects/winscp/files/WinSCP/6.7.2/WinSCP-6.7.2-Setup.exe/download",
                           "archivo":  "WinSCP-6.7.2-Setup.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -41,6 +44,7 @@
                           "local":  "26.06",
                           "web":  "26.06",
                           "url":  "https://www.7-zip.org/",
+                          "descarga":  "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
                           "archivo":  "7z2606-x32.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -52,6 +56,7 @@
                           "local":  "1.3.328",
                           "web":  "1.3.328",
                           "url":  "https://getgreenshot.org/downloads/",
+                          "descarga":  "https://github.com/greenshot/greenshot/releases/download/v1.3.328/Greenshot-INSTALLER-1.3.328-RELEASE.exe",
                           "archivo":  "Greenshot-INSTALLER-1.3.328-RELEASE.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -61,8 +66,9 @@
                           "nombre":  "Firefox",
                           "grupo":  "Instalados",
                           "local":  "162.0.1",
-                          "web":  "162.0.1",
+                          "web":  "162.0.2",
                           "url":  "https://www.firefox.com/es-ES/download/all/desktop-release/win64/es-ES/",
+                          "descarga":  "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/win64/en-US/Firefox%20Setup%20162.0.2.exe",
                           "archivo":  "Firefox Setup 162.0.1.x32.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -74,6 +80,7 @@
                           "local":  "2.56.1.2",
                           "web":  "2.56.1.2",
                           "url":  "https://git-scm.com/downloads/win",
+                          "descarga":  "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
                           "archivo":  "Git-2.56.1.2-64-bit.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -82,10 +89,11 @@
                           "id":  "tortoisegit",
                           "nombre":  "TortoiseGit",
                           "grupo":  "Instalados",
-                          "local":  "2.19.1.0",
+                          "local":  "2.19.3.0",
                           "web":  "2.19.3.0",
                           "url":  "https://tortoisegit.org/download/",
-                          "archivo":  "TortoiseGit-2.19.1.0-64bit.msi.zip",
+                          "descarga":  "https://tortoisegit.org/download/",
+                          "archivo":  "TortoiseGit-2.19.3.0-32bit.msi.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
@@ -96,6 +104,7 @@
                           "local":  "26.10.21.0",
                           "web":  "26.10.21.0",
                           "url":  "https://t1.daumcdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html",
+                          "descarga":  "https://t1.daumcdn.net/potplayer/PotPlayer/Version/Latest/PotPlayerSetup64.exe",
                           "archivo":  "PotPlayerSetup.x32.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -107,6 +116,7 @@
                           "local":  "0.85",
                           "web":  "0.85.0.0",
                           "url":  "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+                          "descarga":  "https://the.earth.li/~sgtatham/putty/0.85/w64/putty-64bit-0.85-installer.msi",
                           "archivo":  "putty-0.85-installer.x32.msi.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -118,6 +128,7 @@
                           "local":  "1.4.1.1032",
                           "web":  "1.4.1.1032",
                           "url":  "https://www.voidtools.com/es-es/",
+                          "descarga":  "https://www.voidtools.com/Everything-1.4.1.1032.x64.msi",
                           "archivo":  "Everything-1.4.1.1032.x64-Setup.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -129,6 +140,7 @@
                           "local":  "7.2.22",
                           "web":  "7.2.22",
                           "url":  "https://virtualbox.uptodown.com/windows",
+                          "descarga":  "https://virtualbox.uptodown.com/windows",
                           "archivo":  "VirtualBox-7.2.22-175245-Win.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -140,6 +152,7 @@
                           "local":  "4.16",
                           "web":  "4.16",
                           "url":  "https://rufus.ie/es/",
+                          "descarga":  "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe",
                           "archivo":  "rufus-4.16p.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -151,6 +164,7 @@
                           "local":  "1.1.18",
                           "web":  "1.1.18",
                           "url":  "https://www.ventoy.net/en/download.html",
+                          "descarga":  "https://github.com/ventoy/Ventoy/releases/download/v1.1.18/ventoy-1.1.18-windows.zip",
                           "archivo":  "ventoy-1.1.18-windows.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -162,6 +176,7 @@
                           "local":  "2026.16.0",
                           "web":  "2026.16.0",
                           "url":  "https://www.smadav.net/",
+                          "descarga":  "https://www.smadav.net/",
                           "archivo":  "smadav2026rev160.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -173,6 +188,7 @@
                           "local":  "3.0.24",
                           "web":  "3.0.24",
                           "url":  "https://www.videolan.org/vlc/",
+                          "descarga":  "https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe",
                           "archivo":  "vlc-3.0.24-win64.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -184,6 +200,7 @@
                           "local":  "2.43.1",
                           "web":  "2.43.2",
                           "url":  "https://www.screentogif.com/",
+                          "descarga":  "https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.2/ScreenToGif.2.43.2.Setup.x64.msi",
                           "archivo":  "ScreenToGif.2.43.1.Portable.x64.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -195,6 +212,7 @@
                           "local":  "3.9.3",
                           "web":  "3.9.3",
                           "url":  "https://github.com/henrypp/simplewall/releases",
+                          "descarga":  "https://github.com/henrypp/simplewall/releases/download/v.3.9.3/simplewall-3.9.3-setup.exe",
                           "archivo":  "simplewall-3.9.3-setup.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -206,6 +224,7 @@
                           "local":  "8.6.1",
                           "web":  "8.6.1",
                           "url":  "https://www.apachefriends.org/es/download.html",
+                          "descarga":  "https://www.apachefriends.org/es/download.html",
                           "archivo":  "xampp-windows-x64-8.6.1-0-VS18-installer.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -214,9 +233,10 @@
                           "id":  "telegram",
                           "nombre":  "Telegram",
                           "grupo":  "Instalados",
-                          "local":  "7.5.2.0",
-                          "web":  "7.5.3",
+                          "local":  "7.5.3.0",
+                          "web":  "7.5.4",
                           "url":  "https://desktop.telegram.org/?setln=es",
+                          "descarga":  "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-win-x64-7.5.4.exe",
                           "archivo":  "Telegram.exe",
                           "revisar":  false,
                           "nota":  ""
@@ -228,6 +248,7 @@
                           "local":  "3.20 Alpha 3",
                           "web":  "3.20 Alpha 3",
                           "url":  "http://www.timesynctool.com/",
+                          "descarga":  "http://www.timesynctool.com/",
                           "archivo":  "NetTimeSetup-320a3.7z",
                           "revisar":  false,
                           "nota":  ""
@@ -239,6 +260,7 @@
                           "local":  "3.72.1",
                           "web":  "3.72.1",
                           "url":  "https://filezilla.uptodown.com/windows",
+                          "descarga":  "https://filezilla.uptodown.com/windows",
                           "archivo":  "FileZilla_3.72.1_win64_sponsored2-setup.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -250,6 +272,7 @@
                           "local":  "1.13.2",
                           "web":  "1.13.2",
                           "url":  "https://filezilla-project.org/download.php?type=server",
+                          "descarga":  "https://filezilla-project.org/download.php?type=server",
                           "archivo":  "FileZilla_Server_1.13.2_win64-setup.exe",
                           "revisar":  false,
                           "nota":  ""
@@ -273,6 +296,7 @@
                           "local":  "3.6.1",
                           "web":  "3.6.1",
                           "url":  "https://www.sumatrapdfreader.org/downloadafter",
+                          "descarga":  "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
                           "archivo":  "SumatraPDF-3.6.1.x32-install.exe.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -284,6 +308,7 @@
                           "local":  "4.1.0",
                           "web":  "4.1.0",
                           "url":  "https://www.tightvnc.com/download.php",
+                          "descarga":  "https://www.tightvnc.com/download.php",
                           "archivo":  "tightvnc-4.1.0-x32.msi.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -292,10 +317,11 @@
                           "id":  "handbrake",
                           "nombre":  "HandBrake",
                           "grupo":  "Instalados",
-                          "local":  "1.11.2",
+                          "local":  "1.12.0",
                           "web":  "1.12.0",
                           "url":  "https://handbrake.fr/",
-                          "archivo":  "HandBrake-1.11.2-x86_64-Win_GUI.exe.zip",
+                          "descarga":  "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64-Win_GUI.exe",
+                          "archivo":  "HandBrake-1.12.0-x86_64-Win_GUI.exe.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
@@ -306,6 +332,7 @@
                           "local":  "5.0.1",
                           "web":  "5.0.1",
                           "url":  "https://scrcpy.org/download/",
+                          "descarga":  "https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-win64-v5.0.1.zip",
                           "archivo":  "scrcpy-win64-v5.0.1-orig.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -317,7 +344,44 @@
                           "local":  "17.0.0",
                           "web":  "17.0.0",
                           "url":  "https://copyq.net/#download",
+                          "descarga":  "https://github.com/hluk/CopyQ/releases/download/v17.0.0/copyq-17.0.0-setup.exe",
                           "archivo":  "copyq-17.0.0-portable.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "antrenamer",
+                          "nombre":  "Ant Renamer",
+                          "grupo":  "Instalados",
+                          "local":  null,
+                          "web":  "2.13.0",
+                          "url":  "https://www.antp.be/software/renamer",
+                          "descarga":  "https://update.antp.be/renamer/antrenamer2_install.exe",
+                          "archivo":  "",
+                          "revisar":  true,
+                          "nota":  "carpeta no encontrada: D:\\software\\.antrenamer"
+                      },
+                      {
+                          "id":  "localsend",
+                          "nombre":  "LocalSend",
+                          "grupo":  "Instalados",
+                          "local":  "1.19.1",
+                          "web":  "1.19.1",
+                          "url":  "https://localsend.org/es/download",
+                          "descarga":  "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.exe",
+                          "archivo":  "LocalSend-1.19.1-windows-x86-64.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "n-studio",
+                          "nombre":  "N-Studio",
+                          "grupo":  "Instalados",
+                          "local":  "1.9.2",
+                          "web":  "1.9.2.0",
+                          "url":  "https://nicke.tech/n-studio?migrated=true",
+                          "descarga":  "https://api.nicke.tech/v1/downloads/n-studio/1.9.2.0/assets/N-Studio_Free_1.9.2_Package_x64.msix",
+                          "archivo":  "N-Studio_Free_1.9.2_Portable_x64.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
@@ -328,6 +392,7 @@
                           "local":  "6.0.0-alpha.2",
                           "web":  "6.0.0-alpha.2",
                           "url":  "https://getbootstrap.com/",
+                          "descarga":  "https://getbootstrap.com/",
                           "archivo":  "bootstrap-6.0.0-alpha.2-dist.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -339,6 +404,7 @@
                           "local":  "9.3",
                           "web":  "9.3",
                           "url":  "https://www.proxmox.com/en/downloads",
+                          "descarga":  "https://www.proxmox.com/en/downloads",
                           "archivo":  "proxmox-ve_9.3-1.iso",
                           "revisar":  false,
                           "nota":  ""
@@ -348,8 +414,9 @@
                           "nombre":  "pfSense (Netgate)",
                           "grupo":  "No instalados",
                           "local":  "26.10-BETA",
-                          "web":  "26.10.BETA",
+                          "web":  "26.10",
                           "url":  "https://www.pfsense.org/download/",
+                          "descarga":  "https://www.pfsense.org/download/",
                           "archivo":  "pfSense-netgate-installer-26.10-BETA-amd64-20261214-2139.iso",
                           "revisar":  false,
                           "nota":  ""
