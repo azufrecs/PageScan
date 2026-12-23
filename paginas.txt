@@ -1,8 +1,8 @@
 # ============================================================
 #  paginas.txt - programas, carpetas y fuentes de PageScan
 # ------------------------------------------------------------
-#  Formato (7 columnas separadas por |):
-#    id | nombre | grupo | carpeta | filtro | fuente | url
+#  Formato (7 columnas obligatorias + 1 opcional, separadas por |):
+#    id | nombre | grupo | carpeta | filtro | fuente | url [| descarga]
 #
 #  id       clave en estado.json (no cambiar una vez publicado)
 #  grupo    Instalados / No instalados / Curiosear
@@ -10,7 +10,14 @@
 #  filtro   regex sobre el nombre de fichero (vacio = todos)
 #  fuente   winget:ID | choco:ID | github:owner/repo | uptodown:URL
 #           url:URL;REGEX | browse
-#  url      pagina de descarga que se abre en la PC de descarga
+#  url      pagina del programa (se abre en "Abrir" / "Al dia" / "A revisar")
+#  descarga (opcional) URL directa de descarga; acepta {web} para la version web.
+#           Si se omite, el recolector la resuelve segun la fuente:
+#             winget -> URL del instalador de winget
+#             github -> asset .exe/.msi de la release
+#             url/uptodown -> la misma URL usada para leer la version
+#             choco -> la columna url
+#           Queda guardada en estado.json como "descarga".
 # ============================================================
 
 # ---------- Instalados ----------
@@ -37,12 +44,14 @@ telegram|Telegram|Instalados|D:\software\.telegram|(?i)^Telegram\.exe$|winget:Te
 timesynctool|NetTime (TimeSyncTool)|Instalados|D:\software\.NetTime|(?i)^NetTimeSetup|url:http://www.timesynctool.com/;Version\s+(\d+(?:\.\d+)+(?:\s+Alpha\s+\d+)?)|http://www.timesynctool.com/
 filezilla|FileZilla Client|Instalados|D:\software\.filezilla|(?i)^FileZilla_3\.|uptodown:https://filezilla.uptodown.com/windows|https://filezilla.uptodown.com/windows
 filezilla-server|FileZilla Server|Instalados|D:\software\.filezilla|(?i)^FileZilla_Server_|choco:filezilla.server|https://filezilla-project.org/download.php?type=server
-fxsound|FxSound|Instalados|D:\software\.fxsound|(?i)^fxsound_setup-|winget:FxSound.FxSound|https://www.fxsound.com/download
+fxsound|FxSound|Instalados|D:\software\.fxsound|(?i)^fxsound_setup-|url:https://api.github.com/repos/fxsound2/fxsound-app/releases/latest;"name"\s*:\s*"Version\s+(\d+(?:\.\d+)+)"|https://www.fxsound.com/download|https://github.com/fxsound2/fxsound-app/releases/download/latest/fxsound_setup.exe
 sumatrapdf|SumatraPDF|Instalados|D:\software\.sumatraPDF|(?i)^SumatraPDF-|winget:SumatraPDF.SumatraPDF|https://www.sumatrapdfreader.org/downloadafter
 tightvnc|TightVNC|Instalados|D:\software\.TightVNC|(?i)^tightvnc-|url:https://www.tightvnc.com/download.php;TightVNC\s+(\d+(?:\.\d+)+)|https://www.tightvnc.com/download.php
 handbrake|HandBrake|Instalados|D:\software\.convertidores\HandBrake|(?i)^HandBrake-|winget:HandBrake.HandBrake|https://handbrake.fr/
 scrcpy|scrcpy|Instalados|D:\software\.scrcpy|(?i)^scrcpy-|winget:Genymobile.scrcpy|https://scrcpy.org/download/
 copyq|CopyQ|Instalados|D:\software\.copyq|(?i)^copyq-|winget:hluk.CopyQ|https://copyq.net/#download
+antrenamer|Ant Renamer|Instalados|D:\software\.antrenamer|(?i)^antrenamer|url:https://www.antp.be/software/renamer/download;Version\s+(\d+(?:\.\d+)+)|https://www.antp.be/software/renamer|https://update.antp.be/renamer/antrenamer2_install.exe
+localsend|LocalSend|Instalados|D:\software\.localsend|(?i)^LocalSend-|github:localsend/localsend|https://localsend.org/es/download
 
 # ---------- No instalados (copia archivada, se revisa igual) ----------
 bootstrap|Bootstrap|No instalados|D:\software\.bootstrap|(?i)^bootstrap-|github:twbs/bootstrap|https://getbootstrap.com/

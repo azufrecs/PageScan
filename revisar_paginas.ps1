@@ -164,13 +164,19 @@ function Compare-Versions([string]$a, [string]$b) {
 # ============================================================
 #  Fuentes web
 # ============================================================
-function Get-WingetVersion([string]$id) {
+function Get-WingetInfo([string]$id) {
     $ErrorActionPreference = 'Continue'
+    $res = [pscustomobject]@{ Version = $null; Download = $null }
     $out = & winget show --id $id --exact --source winget --disable-interactivity --accept-source-agreements 2>$null | Out-String
-    if (-not $out) { return $null }
+    if (-not $out) { return $res }
     $m = [regex]::Match($out, '(?m)^\s*(?:Version|Versi[oó]n)\s*:\s*(\S+)\s*$')
-    if ($m.Success) { return $m.Groups[1].Value.Trim() }
-    return $null
+    if ($m.Success) { $res.Version = $m.Groups[1].Value.Trim() }
+    $urls = @([regex]::Matches($out, '(?im)^\s*(?:Installer Url|URL del instalador|Url del instalador)\s*:\s*(\S+)\s*$') |
+        ForEach-Object { $_.Groups[1].Value.Trim() })
+    $pref = @($urls | Where-Object { $_ -notmatch '(?i)arm64|aarch64' })
+    if ($pref.Count -gt 0) { $res.Download = $pref[0] }
+    elseif ($urls.Count -gt 0) { $res.Download = $urls[0] }
+    return $res
 }
 
 function Get-ChocoVersion([string]$id) {
@@ -181,14 +187,35 @@ function Get-ChocoVersion([string]$id) {
     return $null
 }
 
-function Get-GithubVersion([string]$repo) {
+function Select-ReleaseAsset($assets) {
+    $list = @($assets | Where-Object { $_.browser_download_url })
+    if ($list.Count -eq 0) { return $null }
+    $cands = @($list | Where-Object {
+        $_.name -match '(?i)\.(exe|msi)$' -and
+        $_.name -notmatch '(?i)(^|[._-])(arm64?|aarch64|pdb|debug|symbols?|cli|portable|checksums?|sha\d*|sig|asc)([._-]|$)'
+    })
+    if ($cands.Count -eq 0) { return $null }
+    $best = $null
+    $bestScore = -1
+    foreach ($a in $cands) {
+        $score = 0
+        if ($a.name -match '(?i)(x64|amd64|x86_64|win64)') { $score += 2 }
+        if ($a.name -match '(?i)(setup|install)') { $score += 1 }
+        if ($score -gt $bestScore) { $bestScore = $score; $best = $a }
+    }
+    return [string]$best.browser_download_url
+}
+
+function Get-GithubInfo([string]$repo) {
+    $res = [pscustomobject]@{ Version = $null; Download = $null }
     $r = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=1" -TimeoutSec 20 `
         -Headers @{ 'User-Agent' = 'PageScan'; 'Accept' = 'application/vnd.github+json' }
-    $items = @($r)
-    if ($items.Count -gt 0 -and $items[0].tag_name) {
-        return ($items[0].tag_name -replace '^[vV]\.?', '').Trim()
+    $rel = @($r)[0]
+    if ($rel -and $rel.tag_name) {
+        $res.Version = ($rel.tag_name -replace '^[vV]\.?', '').Trim()
+        $res.Download = Select-ReleaseAsset $rel.assets
     }
-    return $null
+    return $res
 }
 
 function Get-UptodownVersion([string]$url) {
@@ -248,15 +275,34 @@ function Parse-Source([string]$src) {
     return $r
 }
 
-function Get-WebVersion($entry) {
+function Get-WebInfo($entry) {
+    $res = [pscustomobject]@{ Version = $null; Download = $null }
     switch ($entry.Source.Type) {
-        'winget'   { return Get-WingetVersion   $entry.Source.Arg }
-        'choco'    { return Get-ChocoVersion    $entry.Source.Arg }
-        'github'   { return Get-GithubVersion   $entry.Source.Arg }
-        'uptodown' { return Get-UptodownVersion $entry.Source.Url }
-        'url'      { return Get-UrlVersion      $entry.Source.Url $entry.Source.Arg }
-        default    { return $null }
+        'winget' {
+            $i = Get-WingetInfo $entry.Source.Arg
+            $res.Version = $i.Version; $res.Download = $i.Download
+        }
+        'choco'    { $res.Version = Get-ChocoVersion    $entry.Source.Arg }
+        'github' {
+            $i = Get-GithubInfo $entry.Source.Arg
+            $res.Version = $i.Version; $res.Download = $i.Download
+        }
+        'uptodown' { $res.Version = Get-UptodownVersion $entry.Source.Url }
+        'url'      { $res.Version = Get-UrlVersion      $entry.Source.Url $entry.Source.Arg }
     }
+    if ($entry.DownloadUrl) {
+        $dl = $entry.DownloadUrl
+        if ($res.Version) { $dl = $dl.Replace('{web}', $res.Version).Replace('{version}', $res.Version) }
+        $res.Download = $dl
+    } elseif (-not $res.Download) {
+        if (($entry.Source.Type -eq 'url' -or $entry.Source.Type -eq 'uptodown') -and $entry.Source.Url) {
+            $res.Download = $entry.Source.Url
+        } else {
+            $res.Download = $entry.Url
+        }
+    }
+    if (-not $res.Download) { $res.Download = $entry.Url }
+    return $res
 }
 
 # ============================================================
@@ -278,16 +324,18 @@ function Read-Pages {
         $filter = $parts[4].Trim()
         $srcText = $parts[5].Trim()
         $url = $parts[6].Trim()
+        $dl = if ($parts.Count -ge 8) { $parts[7].Trim() } else { '' }
         $src = Parse-Source $srcText
         $entries += [pscustomobject]@{
-            Id     = $parts[0].Trim()
-            Name   = $parts[1].Trim()
-            Group  = $parts[2].Trim()
-            Folder = $folder
-            Filter = $filter
-            Source = $src
-            Url    = $url
-            Browse = ($src.Type -eq 'browse' -or $parts[2].Trim() -eq 'Curiosear')
+            Id          = $parts[0].Trim()
+            Name        = $parts[1].Trim()
+            Group       = $parts[2].Trim()
+            Folder      = $folder
+            Filter      = $filter
+            Source      = $src
+            Url         = $url
+            DownloadUrl = $dl
+            Browse      = ($src.Type -eq 'browse' -or $parts[2].Trim() -eq 'Curiosear')
         }
     }
     return $entries
@@ -453,6 +501,31 @@ function Get-LocalInfo($entry) {
 # ============================================================
 #  Recoleccion (PC recolectora)
 # ============================================================
+function Invoke-GitPull {
+    $ErrorActionPreference = 'Continue'
+    $res = [pscustomobject]@{ Ok = $false; Msg = '' }
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { $res.Msg = 'git no esta instalado'; return $res }
+    $oldPrompt = $env:GIT_TERMINAL_PROMPT
+    $env:GIT_TERMINAL_PROMPT = '0'
+    Push-Location -LiteralPath $Root
+    try {
+        $out = (& git pull --ff-only origin main 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) {
+            $res.Msg = ($out -replace '\s+', ' ').Trim()
+            return $res
+        }
+        $res.Ok = $true
+        $res.Msg = ($out -replace '\s+', ' ').Trim()
+        return $res
+    } catch {
+        $res.Msg = $_.Exception.Message
+        return $res
+    } finally {
+        Pop-Location
+        if ($null -eq $oldPrompt) { Remove-Item Env:GIT_TERMINAL_PROMPT -ErrorAction SilentlyContinue } else { $env:GIT_TERMINAL_PROMPT = $oldPrompt }
+    }
+}
+
 function Invoke-GitPush([string]$message) {
     $ErrorActionPreference = 'Continue'
     $res = [pscustomobject]@{ Ok = $false; Msg = '' }
@@ -484,6 +557,11 @@ function Invoke-GitPush([string]$message) {
 }
 
 function Invoke-Collector {
+    if (-not $NoPush -and $Cfg.git_push) {
+        $pull = Invoke-GitPull
+        if ($pull.Ok) { Write-Host 'Repositorio actualizado desde GitHub.' -ForegroundColor DarkGray }
+        else { Write-Host "No se pudo actualizar el repositorio desde GitHub: $($pull.Msg)" -ForegroundColor DarkYellow }
+    }
     $entries = Read-Pages
     $manual = Read-Manual
     $items = @()
@@ -509,7 +587,12 @@ function Invoke-Collector {
         }
 
         $webVer = $null
-        try { $webVer = Get-WebVersion $e } catch { $webVer = $null }
+        $webDl = $e.Url
+        try {
+            $wi = Get-WebInfo $e
+            $webVer = $wi.Version
+            if ($wi.Download) { $webDl = $wi.Download }
+        } catch { $webVer = $null }
 
         $revisar = $false
         $nota = ''
@@ -528,12 +611,12 @@ function Invoke-Collector {
 
         if ($revisar) { $status = 'revisar' }
 
-        $action = $e.Url
+        $action = if ($status -eq 'actualizacion' -and $webDl) { $webDl } else { $e.Url }
         if ($status -eq 'revisar' -and $e.Folder -and (Test-Path -LiteralPath $e.Folder)) { $action = $e.Folder }
 
         $r = [pscustomobject]@{
             Id = $e.Id; Name = $e.Name; Group = $e.Group
-            Local = $localVer; Web = $webVer; Url = $e.Url; File = $file
+            Local = $localVer; Web = $webVer; Url = $e.Url; Descarga = $webDl; File = $file
             Revisar = $revisar; Note = $nota; Status = $status; Action = $action
         }
         $items += $r
@@ -552,10 +635,11 @@ function Invoke-Collector {
                 id      = $_.Id
                 nombre  = $_.Name
                 grupo   = $_.Group
-                local   = $_.Local
-                web     = $_.Web
-                url     = $_.Url
-                archivo = $_.File
+                local    = $_.Local
+                web      = $_.Web
+                url      = $_.Url
+                descarga = $_.Descarga
+                archivo  = $_.File
                 revisar = $_.Revisar
                 nota    = $_.Note
             }
@@ -620,10 +704,16 @@ function Invoke-Downloader {
         } elseif ((Compare-Versions $web $local) -gt 0) {
             $status = 'actualizacion'
         }
+        $pageUrl = [string]$p.url
+        $descarga = $pageUrl
+        if ($p.PSObject.Properties.Name -contains 'descarga' -and -not [string]::IsNullOrWhiteSpace([string]$p.descarga)) {
+            $descarga = [string]$p.descarga
+        }
+        $action = if ($status -eq 'actualizacion' -and $descarga) { $descarga } else { $pageUrl }
         $items += [pscustomobject]@{
             Id = [string]$p.id; Name = [string]$p.nombre; Group = [string]$p.grupo
-            Local = $local; Web = $web; Url = [string]$p.url; File = [string]$p.archivo
-            Revisar = $revisar; Note = $nota; Status = $status; Action = [string]$p.url
+            Local = $local; Web = $web; Url = $pageUrl; Descarga = $descarga; File = [string]$p.archivo
+            Revisar = $revisar; Note = $nota; Status = $status; Action = $action
         }
     }
     $curiosear = @()
@@ -725,7 +815,8 @@ li:last-child{border-bottom:none}
             [void]$sb.AppendLine('<div class="card"><table>')
             [void]$sb.AppendLine('<tr><th>Programa</th><th>Tengo</th><th>Ultima</th><th></th></tr>')
             foreach ($r in $g.Group) {
-                [void]$sb.AppendLine(('<tr><td><b>{0}</b></td><td class="muted">{1}</td><td><b>{2}</b></td><td><a href="{3}" target="_blank">Descargar</a></td></tr>' -f (HtmlEnc $r.Name), (HtmlEnc $r.Local), (HtmlEnc $r.Web), (HtmlEnc $r.Url)))
+                $dl = if ($r.Descarga) { $r.Descarga } else { $r.Url }
+                [void]$sb.AppendLine(('<tr><td><b>{0}</b></td><td class="muted">{1}</td><td><b>{2}</b></td><td><a href="{3}" target="_blank">Descargar</a></td></tr>' -f (HtmlEnc $r.Name), (HtmlEnc $r.Local), (HtmlEnc $r.Web), (HtmlEnc $dl)))
             }
             [void]$sb.AppendLine('</table></div>')
         }
@@ -921,7 +1012,7 @@ function Start-SummaryWindow($data, [string]$reportPath) {
     $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('pagescan_gui_' + [guid]::NewGuid().ToString('N') + '.json')
     $payload = [ordered]@{
         Items = @($data.Items | ForEach-Object {
-            [ordered]@{ Id = $_.Id; Name = $_.Name; Group = $_.Group; Local = $_.Local; Web = $_.Web; Url = $_.Url; File = $_.File; Revisar = $_.Revisar; Note = $_.Note; Status = $_.Status; Action = $_.Action }
+            [ordered]@{ Id = $_.Id; Name = $_.Name; Group = $_.Group; Local = $_.Local; Web = $_.Web; Url = $_.Url; Descarga = $_.Descarga; File = $_.File; Revisar = $_.Revisar; Note = $_.Note; Status = $_.Status; Action = $_.Action }
         })
         Curiosear = @($data.Curiosear | ForEach-Object { [ordered]@{ id = $_.id; nombre = $_.nombre; url = $_.url } })
         Mode      = $data.Mode
@@ -1001,7 +1092,7 @@ try {
         Write-Host ("Listo: {0} actualizacion(es), {1} a revisar, {2} al dia. Origen: {3}" -f $upd.Count, $rev.Count, @($data.Items | Where-Object { $_.Status -eq 'aldia' }).Count, $data.Source) -ForegroundColor Cyan
         foreach ($r in ($upd | Sort-Object Group, Name)) {
             Write-Host ("  {0,-18} {1} -> {2}" -f $r.Name, $r.Local, $r.Web) -ForegroundColor Green
-            Write-Host ("  {0,-18} {1}" -f '', $r.Url) -ForegroundColor DarkGray
+            Write-Host ("  {0,-18} {1}" -f '', $r.Action) -ForegroundColor DarkGray
         }
         foreach ($r in ($rev | Sort-Object Group, Name)) {
             Write-Host ("  {0,-18} REVISAR: {1}" -f $r.Name, $r.Note) -ForegroundColor Yellow

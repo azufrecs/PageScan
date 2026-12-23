@@ -57,10 +57,11 @@ por lo que la consola del .bat se cierra y queda solo la ventana.
 ## Cómo agregar un programa nuevo (lo mas habitual)
 
 1. Abre `paginas.txt` y agrega **una linea** al final del grupo que corresponda
-   (`Instalados`, `No instalados` o `Curiosear`), con exactamente **7 columnas** separadas por `|`:
+   (`Instalados`, `No instalados` o `Curiosear`), con **7 columnas obligatorias** separadas por `|`
+   y una **8a columna opcional** `descarga` (URL directa de descarga):
 
    ```
-   id|nombre|grupo|carpeta|filtro|fuente|url
+   id|nombre|grupo|carpeta|filtro|fuente|url[|descarga]
    ```
 
    Ejemplo real:
@@ -95,7 +96,13 @@ Reglas de las columnas:
 - `filtro`: regex .NET sobre el nombre de fichero (vacio = todos). Usa `(?i)` para ignorar mayusculas.
   Sirve para excluir variantes (ej. `(?i)^TortoiseGit-\d` deja fuera el LanguagePack).
 - `fuente`: ver tabla siguiente.
-- `url`: pagina que se abre en la PC de descarga (y boton "Abrir" en `revisar`).
+- `url`: pagina del programa (se abre en "Abrir", "Al dia" y "A revisar").
+- `descarga` (opcional): URL directa de descarga; admite `{web}` para interpolar la version web.
+  Si se omite, el recolector la resuelve segun la fuente: `winget` usa la URL del instalador de
+  winget, `github` usa el asset `.exe`/`.msi` de la release, `url`/`uptodown` usa la misma URL
+  consultada para leer la version y `choco` cae a la columna `url`. Se guarda en `estado.json`
+  como `descarga` y es la que abren "Descargar", "Abrir seleccionadas" y el doble clic en modo
+  descarga cuando hay actualizacion.
 
 ## Fuentes de version web (`fuente`)
 
@@ -110,7 +117,10 @@ Reglas de las columnas:
 | `browse` | solo enlace en "Para curiosear", no se verifica |
 
 Notas:
-- Prefiere la pagina oficial con `url:...;REGEX` cuando winget va atrasado (ej. TortoiseGit, TightVNC).
+- Prefiere la pagina oficial con `url:...;REGEX` cuando winget va atrasado o publica betas como
+  estables (ej. TortoiseGit, TightVNC, FxSound: su release `latest` es la estable que ofrece la web).
+- Para `url:` sobre una API JSON, el regex se aplica al texto crudo (ej. FxSound:
+  `"name"\s*:\s*"Version\s+(\d+(?:\.\d+)+)"` sobre `/releases/latest`).
 - En regex de HTML usa `(?is)` si el texto esta en varias lineas.
 - Para listas de versiones en una sola etiqueta (ej. XAMPP `8.2.37, 8.3.38 & 8.6.1`) el motor separa
   por `, ; &` y se queda con la mayor.
@@ -153,14 +163,18 @@ Estados posibles (en `estado.json` se guarda `revisar` y `nota`; el estado se re
   "generado": "yyyy-MM-ddTHH:mm:ss",
   "programas": [
     { "id": "...", "nombre": "...", "grupo": "...", "local": "...", "web": "...",
-      "url": "...", "archivo": "...", "revisar": false, "nota": "" }
+      "url": "...", "descarga": "...", "archivo": "...", "revisar": false, "nota": "" }
   ],
   "curiosear": [ { "id": "...", "nombre": "...", "url": "..." } ]
 }
 ```
 
 Se escribe en UTF-8 **sin BOM** (importante: los consumidores lo leen tal cual).
-El recolector ademas lo commitea y lo sube (`Invoke-GitPush`: `git add estado.json`,
+`descarga` es la URL directa resuelta por el recolector; si falta (estado.json viejo), el modo
+descarga usa `url`.
+El recolector, antes de leer `paginas.txt` y salvo `-NoPush`/`git_push=false`, intenta
+`git pull --ff-only origin main` (actualiza motor/paginas; si hay cambios locales que chocan,
+avisa y sigue con lo local). Ademas commitea y sube `estado.json` (`Invoke-GitPush`: `git add estado.json`,
 commit `estado.json yyyy-MM-dd HH:mm`, `git push -u origin main`; si la rama no es `main`, la renombra).
 
 ## Git
@@ -191,7 +205,9 @@ commit `estado.json yyyy-MM-dd HH:mm`, `git push -u origin main`; si la rama no 
 - No forzar `ServicePointManager.SecurityProtocol`: rompia la consulta de pfSense.
 - `estado.json` sin BOM; `informe.html` puede llevar BOM (el navegador lo tolera).
 - `Invoke-WebRequest` con `-UseBasicParsing` y User-Agent de navegador; algunas paginas fallan sin UA.
-- `paginas.txt`: una linea por programa, 7 columnas, `#` para comentarios. Menos de 7 columnas se ignora con warning.
+- `paginas.txt`: una linea por programa, 7 columnas obligatorias + 8a `descarga` opcional, `#` para comentarios. Menos de 7 columnas se ignora con warning.
+- FxSound: winget publicaba 1.2.18.0 (Beta) mientras la web descarga la release `latest` (1.2.16.0);
+  por eso su fuente es la API `/releases/latest` y su `descarga` apunta al asset de esa release.
 - Filtros: excluir variantes (LanguagePack de TortoiseGit, Extension_Pack de VirtualBox, `td-portable`, etc.)
   o la version local saldra mal.
 - Los ficheros `psiphon3.exe`/`psiphon3.exe.orig` no deben agregarse al repo.
