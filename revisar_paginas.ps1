@@ -430,6 +430,11 @@ function Get-VersionFromFileName([string]$id, [string]$name) {
             $m = [regex]::Match($name, '(?i)^NetTimeSetup-(\d)(\d{2})a(\d+)')
             if ($m.Success) { return "$($m.Groups[1].Value).$($m.Groups[2].Value) Alpha $($m.Groups[3].Value)" }
         }
+        'wezterm' {
+            # Versiones por fecha: 20240203-110809-5046fc22 (sin puntos, no la saca la regex generica ni los metadatos PE).
+            $m = [regex]::Match($name, '(?i)^WezTerm-(\d{8}-\d{6}-[0-9a-f]+)')
+            if ($m.Success) { return $m.Groups[1].Value }
+        }
     }
     $best = $null
     foreach ($m in [regex]::Matches($name, '(?i)(\d+(?:\.\d+)+(?:[\s._-]?(?:alpha|beta|rc)(?:[\s._-]?\d+)?)?)')) {
