@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-24T21:15:03",
+    "generado":  "2026-12-24T22:24:15",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -246,7 +246,7 @@
                           "nombre":  "Telegram (portable)",
                           "grupo":  "Instalados",
                           "local":  "7.5.3.0",
-                          "web":  "7.5.4",
+                          "web":  "7.5.3",
                           "url":  "https://desktop.telegram.org/?setln=es",
                           "descarga":  "https://telegram.org/dl/desktop/win64_portable",
                           "archivo":  "Telegram.exe",
@@ -449,11 +449,11 @@
                           "id":  "pfsense",
                           "nombre":  "pfSense (Netgate)",
                           "grupo":  "No instalados",
-                          "local":  "26.10-BETA",
-                          "web":  "26.10",
+                          "local":  "26.10-RC",
+                          "web":  "26.10 RC",
                           "url":  "https://www.pfsense.org/download/",
                           "descarga":  "https://www.pfsense.org/download/",
-                          "archivo":  "pfSense-netgate-installer-26.10-BETA-amd64-20261214-2139.iso",
+                          "archivo":  "netgate-installer-26.10-RC-amd64-20261218-1846.iso",
                           "revisar":  false,
                           "nota":  ""
                       }
