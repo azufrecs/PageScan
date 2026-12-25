@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-24T22:24:15",
+    "generado":  "2026-12-25T15:36:55",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -186,7 +186,7 @@
                           "nombre":  "Smadav",
                           "grupo":  "Instalados",
                           "local":  "2026.16.0",
-                          "web":  "2026.16.0",
+                          "web":  "2026.16.1",
                           "url":  "https://www.smadav.net/",
                           "descarga":  "https://www.smadav.net/",
                           "archivo":  "smadav2026rev160.zip",
@@ -418,6 +418,18 @@
                           "url":  "https://github.com/anomalyco/opencode/releases",
                           "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-win-x64.exe",
                           "archivo":  "opencode-desktop-win-x64.exe",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "wezterm",
+                          "nombre":  "WezTerm",
+                          "grupo":  "Instalados",
+                          "local":  "20240203-110809-5046fc22",
+                          "web":  "20240203-110809-5046fc22",
+                          "url":  "https://wezterm.org/install/windows.html",
+                          "descarga":  "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-20240203-110809-5046fc22-setup.exe",
+                          "archivo":  "WezTerm-20240203-110809-5046fc22-setup.exe",
                           "revisar":  false,
                           "nota":  ""
                       },
