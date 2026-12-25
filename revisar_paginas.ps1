@@ -253,8 +253,28 @@ function Get-UrlVersionFromContent([string]$content, [string]$pattern) {
     return $best
 }
 
+function Get-UrlRedirect([string]$url) {
+    try {
+        $r = Invoke-WebRequest -UseBasicParsing -Uri $url -MaximumRedirection 0 -TimeoutSec 20 -Headers @{ 'User-Agent' = $UserAgent } -ErrorAction SilentlyContinue
+        if ($r.Headers.Location) { return [string]$r.Headers.Location }
+    } catch {
+        $resp = $_.Exception.Response
+        if ($resp) {
+            $loc = $resp.Headers['Location']
+            if (-not $loc) { try { $loc = $resp.Headers.Location } catch { } }
+            if ($loc) { return [string]$loc }
+        }
+    }
+    return $null
+}
+
 function Get-UrlVersion([string]$url, [string]$pattern) {
     if (-not $pattern) { return $null }
+    if ($pattern -match '^(?i)redirect:(.+)$') {
+        $loc = Get-UrlRedirect $url
+        if (-not $loc) { return $null }
+        return Get-UrlVersionFromContent $loc $Matches[1]
+    }
     $r = Invoke-Web $url
     return Get-UrlVersionFromContent $r.Content $pattern
 }
@@ -295,7 +315,10 @@ function Get-WebInfo($entry) {
         }
         'uptodown' { $res.Version = Get-UptodownVersion $entry.Source.Url }
         'url' {
-            if ($entry.Source.Url -and ($entry.Source.Arg -or $entry.DownloadUrl -match '^(?i)re:')) {
+            if ($entry.Source.Url -and $entry.Source.Arg -match '^(?i)redirect:(.+)$') {
+                $loc = Get-UrlRedirect $entry.Source.Url
+                if ($loc) { $res.Version = Get-UrlVersionFromContent $loc $Matches[1] }
+            } elseif ($entry.Source.Url -and ($entry.Source.Arg -or $entry.DownloadUrl -match '^(?i)re:')) {
                 $sourceContent = (Invoke-Web $entry.Source.Url).Content
                 $res.Version = Get-UrlVersionFromContent $sourceContent $entry.Source.Arg
             }
