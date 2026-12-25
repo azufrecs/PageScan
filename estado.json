@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-23T16:09:34",
+    "generado":  "2026-12-24T21:15:03",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -62,14 +62,26 @@
                           "nota":  ""
                       },
                       {
-                          "id":  "firefox",
-                          "nombre":  "Firefox",
+                          "id":  "firefox-x64",
+                          "nombre":  "Firefox x64",
                           "grupo":  "Instalados",
-                          "local":  "162.0.1",
+                          "local":  "162.0.2",
                           "web":  "162.0.2",
                           "url":  "https://www.firefox.com/es-ES/download/all/desktop-release/win64/es-ES/",
-                          "descarga":  "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/win64/en-US/Firefox%20Setup%20162.0.2.exe",
-                          "archivo":  "Firefox Setup 162.0.1.x32.exe.zip",
+                          "descarga":  "https://www.firefox.com/es-ES/download/all/desktop-release/win64/es-ES/",
+                          "archivo":  "Firefox Setup 162.0.2.x64.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "firefox-x86",
+                          "nombre":  "Firefox x86",
+                          "grupo":  "Instalados",
+                          "local":  "162.0.2",
+                          "web":  "162.0.2",
+                          "url":  "https://www.firefox.com/es-ES/download/all/desktop-release/win/es-ES/",
+                          "descarga":  "https://www.firefox.com/es-ES/download/all/desktop-release/win/es-ES/",
+                          "archivo":  "Firefox Setup 162.0.2.x32.exe.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
@@ -195,12 +207,12 @@
                       },
                       {
                           "id":  "screentogif",
-                          "nombre":  "ScreenToGif",
+                          "nombre":  "ScreenToGif (portable)",
                           "grupo":  "Instalados",
                           "local":  "2.43.1",
                           "web":  "2.43.2",
                           "url":  "https://www.screentogif.com/",
-                          "descarga":  "https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.2/ScreenToGif.2.43.2.Setup.x64.msi",
+                          "descarga":  "https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.2/ScreenToGif.2.43.2.Portable.x64.zip",
                           "archivo":  "ScreenToGif.2.43.1.Portable.x64.zip",
                           "revisar":  false,
                           "nota":  ""
@@ -231,12 +243,12 @@
                       },
                       {
                           "id":  "telegram",
-                          "nombre":  "Telegram",
+                          "nombre":  "Telegram (portable)",
                           "grupo":  "Instalados",
                           "local":  "7.5.3.0",
                           "web":  "7.5.4",
                           "url":  "https://desktop.telegram.org/?setln=es",
-                          "descarga":  "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-win-x64-7.5.4.exe",
+                          "descarga":  "https://telegram.org/dl/desktop/win64_portable",
                           "archivo":  "Telegram.exe",
                           "revisar":  false,
                           "nota":  ""
