@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-25T22:06:13",
+    "generado":  "2026-12-25T22:14:16",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -401,13 +401,13 @@
                           "id":  "opencode-terminal",
                           "nombre":  "OpenCode Terminal",
                           "grupo":  "Instalados",
-                          "local":  null,
+                          "local":  "2.6.7",
                           "web":  "2.6.7",
                           "url":  "https://github.com/anomalyco/opencode/releases",
                           "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-windows-x64.zip",
-                          "archivo":  "",
-                          "revisar":  true,
-                          "nota":  "no se pudo identificar la version del zip (hash sin coincidencia)"
+                          "archivo":  "opencode-windows-x64.zip",
+                          "revisar":  false,
+                          "nota":  ""
                       },
                       {
                           "id":  "opencode-windows",
@@ -425,13 +425,13 @@
                           "id":  "wezterm",
                           "nombre":  "WezTerm",
                           "grupo":  "Instalados",
-                          "local":  null,
+                          "local":  "20240203-110809-5046fc22",
                           "web":  "20240203-110809-5046fc22",
                           "url":  "https://wezterm.org/install/windows.html",
                           "descarga":  "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-20240203-110809-5046fc22-setup.exe",
-                          "archivo":  "",
-                          "revisar":  true,
-                          "nota":  "sin archivos que coincidan"
+                          "archivo":  "WezTerm-20240203-110809-5046fc22-setup.zip",
+                          "revisar":  false,
+                          "nota":  ""
                       },
                       {
                           "id":  "bootstrap",
