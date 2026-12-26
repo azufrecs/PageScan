@@ -117,6 +117,7 @@ Reglas de las columnas:
 | `uptodown:URL` | scrape de la pagina de uptodown (espejo para bloqueos desde Cuba) |
 | `url:URL;REGEX` | regex .NET sobre el HTML; si hay grupos se unen con `.`; si el valor trae `, ; &` se separa y se toma la mayor |
 | `url:URL` | solo enlace, no se puede obtener version (usalo con `browse` o acepta `revisar`) |
+| `wezterm-nightly` | release `nightly` de `wezterm/wezterm`; lee el `ProductVersion` del `WezTerm-nightly-setup.exe` publicado (cacheado por SHA-256 en temp) |
 | `browse` | solo enlace en "Para curiosear", no se verifica |
 
 Notas:
@@ -153,6 +154,12 @@ Notas:
      el `opencode.exe` de dentro declara la version de Bun (`1.4.4`), no la de OpenCode.
      El instalador `opencode-desktop-win-x64.exe` si trae `ProductVersion` (ej. `2.6.7`) y usa
      la deteccion generica por metadatos.
+   - `wezterm`: el instalador nightly (`WezTerm-nightly-setup.zip`/`.exe`) no lleva version en el
+     nombre; se lee el `ProductVersion` del PE (o del `.exe` dentro del `.zip`), con formato
+     `YYYYMMDD-HHMMSS-<hash>` (ej. `20261223-231546-5bd1a6af`).
+     `ConvertTo-VersionParts` compara `YYYYMMDD` y `HHMMSS`, asi que tambien detecta nuevas builds
+     dentro del mismo dia. `Get-WezTermNightlyWebInfo` cachea el exe por SHA-256 en `%TEMP%`
+     para no bajarlo en cada corrida.
 5. Si ningun nombre trae version, cae a **metadatos** (`Get-VersionFromMetadata`):
    - `.exe`: mayor entre `FileVersion` y `ProductVersion`
    - `.zip`: extrae el `.exe`/`.msi` mas grande a temp y lee sus metadatos

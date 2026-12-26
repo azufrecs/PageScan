@@ -120,6 +120,15 @@ function Start-Psiphon {
 # ============================================================
 function ConvertTo-VersionParts([string]$v) {
     if ([string]::IsNullOrWhiteSpace($v)) { return $null }
+    $m = [regex]::Match($v.Trim(), '(?i)^v?\.?\s*(\d{8})-(\d{6})-[0-9a-f]+')
+    if ($m.Success) {
+        # Builds por fecha de WezTerm: YYYYMMDD-HHMMSS-<hash>
+        return [pscustomobject]@{
+            Nums   = @([int]$m.Groups[1].Value, [int]$m.Groups[2].Value, 0, 0)
+            Pre    = 4
+            PreNum = 0
+        }
+    }
     $m = [regex]::Match($v.Trim(), '(?i)^v?\.?\s*(\d+(?:\.\d+)*)(?:[\s._-]*(alpha|beta|rc)[\s._-]*(\d+)?)?')
     if (-not $m.Success) { return $null }
     $nums = @($m.Groups[1].Value.Split('.') | ForEach-Object { [int]$_ })
@@ -296,8 +305,43 @@ function Parse-Source([string]$src) {
         $r.Type = 'url'; $r.Url = $Matches[1].Trim()
         return $r
     }
+    if ($src -match '^(?i)wezterm-nightly$') { $r.Type = 'wezterm-nightly' }
     if ($src -match '^(?i)browse$') { $r.Type = 'browse' }
     return $r
+}
+
+function Get-WezTermNightlyWebInfo([string]$downloadUrl) {
+    # La release "nightly" siempre usa la misma URL; la version real va en el
+    # ProductVersion del PE del instalador (ej. 20261223-231546-5bd1a6af) y no
+    # en el tag ni en el nombre del asset.
+    $api = 'https://api.github.com/repos/wezterm/wezterm/releases/tags/nightly'
+    $r = Invoke-RestMethod -Uri $api -TimeoutSec 20 `
+        -Headers @{ 'User-Agent' = 'PageScan'; 'Accept' = 'application/vnd.github+json' }
+    $asset = @($r.assets | Where-Object { $_.browser_download_url -eq $downloadUrl })[0]
+    if (-not $asset -or -not $asset.browser_download_url) { return $null }
+    $dl = [string]$asset.browser_download_url
+    $sha = ([string]$asset.digest) -replace '(?i)^sha256:', ''
+    $res = [pscustomobject]@{ Version = $null; Download = $dl }
+
+    if ($sha -match '^[0-9a-f]{64}$') {
+        $cache = Join-Path ([System.IO.Path]::GetTempPath()) ("pagescan_wezterm_nightly_$sha.exe")
+        if (-not (Test-Path -LiteralPath $cache)) {
+            try {
+                Invoke-WebRequest -UseBasicParsing -Uri $dl -TimeoutSec 180 `
+                    -Headers @{ 'User-Agent' = $UserAgent } -OutFile $cache
+                if ((Get-FileHash -LiteralPath $cache -Algorithm SHA256).Hash.ToLower() -ne $sha) {
+                    Remove-Item -LiteralPath $cache -Force -ErrorAction SilentlyContinue
+                }
+            } catch {
+                Remove-Item -LiteralPath $cache -Force -ErrorAction SilentlyContinue
+            }
+        }
+        if (Test-Path -LiteralPath $cache) {
+            $pv = ([string](Get-Item -LiteralPath $cache).VersionInfo.ProductVersion).Trim()
+            if ($pv -match '^\d{8}-\d{6}-[0-9a-f]+$') { $res.Version = $pv }
+        }
+    }
+    return $res
 }
 
 function Get-WebInfo($entry) {
@@ -314,6 +358,11 @@ function Get-WebInfo($entry) {
             $res.Version = $i.Version; $res.Download = $i.Download
         }
         'uptodown' { $res.Version = Get-UptodownVersion $entry.Source.Url }
+        'wezterm-nightly' {
+            $dl = if ($entry.DownloadUrl) { $entry.DownloadUrl } else { $entry.Url }
+            $i = Get-WezTermNightlyWebInfo $dl
+            if ($i) { $res.Version = $i.Version; $res.Download = $i.Download }
+        }
         'url' {
             if ($entry.Source.Url -and $entry.Source.Arg -match '^(?i)redirect:(.+)$') {
                 $loc = Get-UrlRedirect $entry.Source.Url
@@ -501,6 +550,34 @@ function Get-VersionFromMetadata([string]$path) {
     return $null
 }
 
+function Get-WezTermNightlyLocalVersion([string]$path) {
+    $tmpDir = $null
+    try {
+        $exe = $path
+        if ([System.IO.Path]::GetExtension($path).ToLower() -eq '.zip') {
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            $zip = [System.IO.Compression.ZipFile]::OpenRead($path)
+            try {
+                $entry = $zip.Entries | Where-Object { $_.Name -match '(?i)\.exe$' } | Sort-Object Length -Descending | Select-Object -First 1
+                if (-not $entry) { return $null }
+                $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ('pagescan_' + [guid]::NewGuid().ToString('N'))
+                New-Item -ItemType Directory -Path $tmpDir | Out-Null
+                $exe = Join-Path $tmpDir $entry.Name
+                [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $exe, $true)
+            } finally {
+                if ($zip) { $zip.Dispose() }
+            }
+        }
+        $pv = ([string](Get-Item -LiteralPath $exe).VersionInfo.ProductVersion).Trim()
+        if ($pv -match '^\d{8}-\d{6}-[0-9a-f]+$') { return $pv }
+    } catch { return $null } finally {
+        if ($tmpDir -and (Test-Path -LiteralPath $tmpDir)) {
+            Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+    return $null
+}
+
 function Get-PsiphonLocalVersion([string]$path) {
     try {
         $r = Invoke-RestMethod -Uri 'https://api.github.com/repos/Psiphon-Inc/psiphon-windows/releases?per_page=10' -TimeoutSec 20 `
@@ -577,6 +654,15 @@ function Get-LocalInfo($entry) {
     foreach ($f in $files) {
         $v = Get-VersionFromFileName -Id $entry.Id -Name $f.Name
         if ($v -and (-not $best -or (Compare-Versions $v $best) -gt 0)) { $best = $v; $bestFile = $f.Name }
+    }
+    if ($entry.Id -eq 'wezterm') {
+        # El instalador nightly no lleva version en el nombre; se lee el
+        # ProductVersion del PE (o del .exe dentro del .zip).
+        $files = @($files | Sort-Object Name -Descending)
+        foreach ($f in $files) {
+            $v = Get-WezTermNightlyLocalVersion $f.FullName
+            if ($v) { $best = $v; $bestFile = $f.Name; break }
+        }
     }
     if (-not $best -and $entry.Id -eq 'psiphon') {
         foreach ($f in ($files | Sort-Object Length -Descending)) {
