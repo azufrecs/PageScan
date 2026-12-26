@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-25T21:57:17",
+    "generado":  "2026-12-25T22:06:13",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -401,13 +401,13 @@
                           "id":  "opencode-terminal",
                           "nombre":  "OpenCode Terminal",
                           "grupo":  "Instalados",
-                          "local":  "2.6.7",
+                          "local":  null,
                           "web":  "2.6.7",
                           "url":  "https://github.com/anomalyco/opencode/releases",
                           "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-windows-x64.zip",
-                          "archivo":  "opencode-windows-x64.zip",
-                          "revisar":  false,
-                          "nota":  ""
+                          "archivo":  "",
+                          "revisar":  true,
+                          "nota":  "no se pudo identificar la version del zip (hash sin coincidencia)"
                       },
                       {
                           "id":  "opencode-windows",
@@ -423,15 +423,15 @@
                       },
                       {
                           "id":  "wezterm",
-                          "nombre":  "WezTerm (nightly)",
+                          "nombre":  "WezTerm",
                           "grupo":  "Instalados",
-                          "local":  "2026.12.25.04.04.48",
-                          "web":  "2026.12.25.04.04.48",
-                          "url":  "https://github.com/wezterm/wezterm/releases/tag/nightly",
-                          "descarga":  "https://github.com/wezterm/wezterm/releases/download/nightly/WezTerm-nightly-setup.exe",
-                          "archivo":  "WezTerm-nightly-setup.zip",
-                          "revisar":  false,
-                          "nota":  ""
+                          "local":  null,
+                          "web":  "20240203-110809-5046fc22",
+                          "url":  "https://wezterm.org/install/windows.html",
+                          "descarga":  "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-20240203-110809-5046fc22-setup.exe",
+                          "archivo":  "",
+                          "revisar":  true,
+                          "nota":  "sin archivos que coincidan"
                       },
                       {
                           "id":  "bootstrap",
