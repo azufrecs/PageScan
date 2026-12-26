@@ -518,8 +518,20 @@ function Get-PsiphonLocalVersion([string]$path) {
 $script:OpenCodeReleasesCache = $null
 function Get-OpenCodeReleases {
     if ($null -eq $script:OpenCodeReleasesCache) {
-        $script:OpenCodeReleasesCache = @(Invoke-RestMethod -Uri 'https://api.github.com/repos/anomalyco/opencode/releases?per_page=100' -TimeoutSec 30 `
-            -Headers @{ 'User-Agent' = 'PageScan'; 'Accept' = 'application/vnd.github+json' })
+        $lastErr = $null
+        for ($i = 1; $i -le 3; $i++) {
+            try {
+                $script:OpenCodeReleasesCache = @(Invoke-RestMethod -Uri 'https://api.github.com/repos/anomalyco/opencode/releases?per_page=100' -TimeoutSec 30 `
+                    -Headers @{ 'User-Agent' = 'PageScan'; 'Accept' = 'application/vnd.github+json' })
+                $lastErr = $null
+                break
+            } catch {
+                $lastErr = $_
+                $script:OpenCodeReleasesCache = $null
+                if ($i -lt 3) { Start-Sleep -Seconds 2 }
+            }
+        }
+        if ($null -eq $script:OpenCodeReleasesCache -and $lastErr) { throw $lastErr }
     }
     return $script:OpenCodeReleasesCache
 }
@@ -527,6 +539,7 @@ function Get-OpenCodeReleases {
 function Get-OpenCodeTerminalVersion([string]$path) {
     # Los zip de OpenCode terminal no llevan la version en el nombre y el opencode.exe
     # embebido reporta la version de Bun (1.4.4); se identifica por SHA-256 contra los assets.
+    $script:OpenCodeLookupFailed = $false
     try {
         $name = [System.IO.Path]::GetFileName($path)
         $size = (Get-Item -LiteralPath $path).Length
@@ -543,7 +556,7 @@ function Get-OpenCodeTerminalVersion([string]$path) {
                 }
             }
         }
-    } catch { }
+    } catch { $script:OpenCodeLookupFailed = $true }
     return $null
 }
 
@@ -580,6 +593,10 @@ function Get-LocalInfo($entry) {
             if (-not $min -or (Compare-Versions $v $min) -lt 0) { $min = $v; $bestFile = $f.Name }
         }
         if ($min) { $best = $min }
+        elseif ($script:OpenCodeLookupFailed) {
+            $info.Note = 'no se pudo consultar GitHub para identificar la version del zip'
+            return $info
+        }
         else {
             $info.Note = 'no se pudo identificar la version del zip (hash sin coincidencia)'
             return $info

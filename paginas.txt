@@ -57,7 +57,7 @@ localsend|LocalSend|Instalados|D:\software\.localsend|(?i)^LocalSend-|github:loc
 n-studio|N-Studio|Instalados|D:\software\.n-studio|(?i)^N-Studio|url:https://api.nicke.tech/v1/downloads/latest?product=n-studio&includeBinaries=true;"version"\s*:\s*"([^"]+)"|https://nicke.tech/n-studio?migrated=true|re:(?s)"fileName"\s*:\s*"N-Studio_Free_[^"]*Package_x64\.msix"\s*,[^}]*?"downloadUrl"\s*:\s*"([^"]+)"
 opencode-terminal|OpenCode Terminal|Instalados|D:\software\.opencode_install\terminal|(?i)^opencode-windows-x64(?:-baseline)?\.zip$|url:https://api.github.com/repos/anomalyco/opencode/releases/latest;"tag_name"\s*:\s*"v?([^"]+)"|https://github.com/anomalyco/opencode/releases|https://github.com/anomalyco/opencode/releases/download/v{web}/opencode-windows-x64.zip
 opencode-windows|OpenCode Windows|Instalados|D:\software\.opencode_install\windows|(?i)^opencode-desktop-win-x64\.exe$|url:https://api.github.com/repos/anomalyco/opencode/releases/latest;"tag_name"\s*:\s*"v?([^"]+)"|https://github.com/anomalyco/opencode/releases|https://github.com/anomalyco/opencode/releases/download/v{web}/opencode-desktop-win-x64.exe
-wezterm|WezTerm|Instalados|D:\software\.WezTerm|(?i)^WezTerm-.*-setup\.exe$|github:wezterm/wezterm|https://wezterm.org/install/windows.html|https://github.com/wezterm/wezterm/releases/download/{web}/WezTerm-{web}-setup.exe
+wezterm|WezTerm|Instalados|D:\software\.WezTerm|(?i)^WezTerm-.*-setup\.|github:wezterm/wezterm|https://wezterm.org/install/windows.html|https://github.com/wezterm/wezterm/releases/download/{web}/WezTerm-{web}-setup.exe
 
 # ---------- No instalados (copia archivada, se revisa igual) ----------
 bootstrap|Bootstrap|No instalados|D:\software\.bootstrap|(?i)^bootstrap-|github:twbs/bootstrap|https://getbootstrap.com/
