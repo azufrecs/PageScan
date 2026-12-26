@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-25T20:50:49",
+    "generado":  "2026-12-25T21:57:17",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -423,13 +423,13 @@
                       },
                       {
                           "id":  "wezterm",
-                          "nombre":  "WezTerm",
+                          "nombre":  "WezTerm (nightly)",
                           "grupo":  "Instalados",
-                          "local":  "20240203-110809-5046fc22",
-                          "web":  "20240203-110809-5046fc22",
-                          "url":  "https://wezterm.org/install/windows.html",
-                          "descarga":  "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-20240203-110809-5046fc22-setup.exe",
-                          "archivo":  "WezTerm-20240203-110809-5046fc22-setup.exe",
+                          "local":  "2026.12.25.04.04.48",
+                          "web":  "2026.12.25.04.04.48",
+                          "url":  "https://github.com/wezterm/wezterm/releases/tag/nightly",
+                          "descarga":  "https://github.com/wezterm/wezterm/releases/download/nightly/WezTerm-nightly-setup.exe",
+                          "archivo":  "WezTerm-nightly-setup.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
