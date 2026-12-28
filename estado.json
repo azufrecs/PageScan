@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-27T22:23:23",
+    "generado":  "2026-12-28T17:26:09",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -430,6 +430,18 @@
                           "url":  "https://wezterm.org/install/windows.html",
                           "descarga":  "https://github.com/wezterm/wezterm/releases/download/nightly/WezTerm-nightly-setup.exe",
                           "archivo":  "WezTerm-20240203-110809-5046fc22-setup.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "geek-uninstaller",
+                          "nombre":  "Geek Uninstaller (portable)",
+                          "grupo":  "Instalados",
+                          "local":  "1.6.1.201",
+                          "web":  "1.6.1.201",
+                          "url":  "https://geekuninstaller.com/es/download",
+                          "descarga":  "https://geekuninstaller.com/geek.zip",
+                          "archivo":  "geek.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
