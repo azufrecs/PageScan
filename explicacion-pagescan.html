@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageScan · Qué sube a GitHub y qué llevar a las PCs de descarga</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --panel: #ffffff;
+    --ink: #1b2434;
+    --muted: #5c6a82;
+    --line: #dde4ef;
+    --blue: #1f5fbf;
+    --blue-soft: #eaf2ff;
+    --green: #157a45;
+    --green-soft: #e7f7ee;
+    --amber: #9a6200;
+    --amber-soft: #fff4dc;
+    --red: #b42318;
+    --red-soft: #fdecea;
+    --violet: #5b3bb5;
+    --violet-soft: #f0ebff;
+    --radius: 14px;
+    --shadow: 0 10px 28px rgba(20, 40, 80, .07);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    line-height: 1.58;
+    font-size: 16px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px 64px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f2a57 0%, #1f5fbf 55%, #2e86d8 100%);
+    color: #fff;
+    padding: 46px 22px 40px;
+    margin-bottom: 30px;
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .hero .kicker {
+    display: inline-block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3.4vw, 2.35rem); line-height: 1.18; }
+  .hero p { margin: 0; max-width: 820px; color: #dce9ff; font-size: 1.02rem; }
+  h2 {
+    font-size: 1.42rem; margin: 42px 0 14px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+  }
+  h3 { font-size: 1.08rem; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  code, .mono {
+    font-family: Consolas, "Cascadia Mono", Menlo, monospace;
+    font-size: .9em;
+    background: #eef2f8;
+    border: 1px solid #dce4f0;
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: #17335f;
+    overflow-wrap: anywhere;
+  }
+  .cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.04rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .card .big { font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .callout {
+    border-left: 5px solid var(--blue);
+    background: var(--blue-soft);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+  .callout.green { border-color: var(--green); background: var(--green-soft); }
+  .callout.amber { border-color: var(--amber); background: var(--amber-soft); }
+  .callout.red { border-color: var(--red); background: var(--red-soft); }
+  .callout.violet { border-color: var(--violet); background: var(--violet-soft); }
+  .callout strong { color: inherit; }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .flow { display: grid; gap: 12px; margin: 18px 0; }
+  .flow-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: stretch;
+  }
+  .step {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px 15px; position: relative; box-shadow: 0 4px 12px rgba(20,40,80,.05);
+  }
+  .step .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--blue); color: #fff; font-weight: 700; font-size: .8rem;
+    margin-bottom: 7px;
+  }
+  .step.green .num { background: var(--green); }
+  .step.amber .num { background: var(--amber); }
+  .step.violet .num { background: var(--violet); }
+  .step h4 { margin: 0 0 5px; font-size: .95rem; }
+  .step p { margin: 0; font-size: .88rem; color: var(--muted); }
+  .step .tag {
+    display: inline-block; margin-top: 8px; font-size: .72rem; font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+    background: #eef2f8; color: #46556d;
+  }
+
+  table {
+    width: 100%; border-collapse: collapse; background: var(--panel);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); font-size: .92rem;
+  }
+  .table-scroll { overflow-x: auto; margin: 16px 0; border-radius: var(--radius); }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th {
+    background: #f0f4fb; color: #33415c; font-size: .8rem; text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #fafbfe; }
+  .pill {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem;
+    font-weight: 700; white-space: nowrap;
+  }
+  .yes { background: var(--green-soft); color: var(--green); }
+  .no { background: var(--red-soft); color: var(--red); }
+  .opt { background: var(--amber-soft); color: var(--amber); }
+  .auto { background: var(--blue-soft); color: var(--blue); }
+
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .panel h3 { margin-top: 0; }
+  ul.clean { margin: 8px 0 0; padding-left: 20px; }
+  ul.clean li { margin: 6px 0; }
+  ul.check { list-style: none; padding-left: 0; margin: 8px 0 0; }
+  ul.check li { padding-left: 26px; position: relative; margin: 7px 0; }
+  ul.check li::before {
+    content: "✓"; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 700;
+  }
+  ul.cross { list-style: none; padding-left: 0; margin: 8px 0 0; }
+  ul.cross li { padding-left: 26px; position: relative; margin: 7px 0; }
+  ul.cross li::before {
+    content: "✕"; position: absolute; left: 0; top: 0; color: var(--red); font-weight: 700;
+  }
+  pre {
+    background: #0f1c33; color: #e6eefc; border-radius: 12px; padding: 16px 18px;
+    overflow-x: auto; font-size: .86rem; line-height: 1.5; margin: 14px 0;
+  }
+  pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+  details {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 16px; margin: 9px 0; box-shadow: 0 4px 12px rgba(20,40,80,.04);
+  }
+  details summary { cursor: pointer; font-weight: 600; color: #1d3f75; }
+  details p { margin: 9px 0 2px; color: var(--muted); }
+  .toc {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .92rem;
+    box-shadow: var(--shadow);
+  }
+  .toc a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  .toc a:hover { text-decoration: underline; }
+  footer {
+    margin-top: 46px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: .85rem;
+  }
+  .small { font-size: .86rem; color: var(--muted); }
+  @media print {
+    header.hero { background: #1f5fbf; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .panel, .step, table { box-shadow: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">PageScan · Guía práctica</span>
+    <h1>Qué sube a GitHub y qué llevar a las PCs de descarga</h1>
+    <p>Explicación basada en el código actual del proyecto: <code style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">revisar_paginas.ps1</code>, <code style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">config.json</code>, <code style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">paginas.txt</code> y <code style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">estado.json</code>.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc" aria-label="Contenido">
+    <a href="#respuesta">Respuesta corta</a>
+    <a href="#modos">Los dos modos</a>
+    <a href="#recolectora">En la PC recolectora</a>
+    <a href="#descarga">En las PCs de descarga</a>
+    <a href="#archivos">Tabla de archivos</a>
+    <a href="#todo">¿Y si me lo llevo todo?</a>
+    <a href="#no-hace">Lo que PageScan NO hace</a>
+    <a href="#faq">Preguntas frecuentes</a>
+  </nav>
+
+  <!-- ============================================================ -->
+  <h2 id="respuesta">Respuesta corta</h2>
+  <div class="cards3">
+    <div class="card">
+      <div class="big">1 · Lo único que sube a GitHub</div>
+      <p>Al ejecutarlo en la PC recolectora, el script actualiza <strong>solo <code>estado.json</code></strong>. Hace <code>git add estado.json</code>, un commit con la fecha y <code>git push</code> a la rama <code>main</code>. Los instaladores, <code>informe.html</code>, <code>manual.txt</code> y <code>psiphon3.exe</code> no se suben.</p>
+    </div>
+    <div class="card">
+      <div class="big">2 · Lo mínimo para otra PC</div>
+      <p><code>revisar_paginas.bat</code>, <code>revisar_paginas.ps1</code>, <code>config.json</code> y <code>paginas.txt</code>. Opcionales: una copia de <code>estado.json</code> (respaldo sin internet) y <code>psiphon3.exe</code>. No hacen falta <code>.git</code>, <code>manual.txt</code>, <code>informe.html</code> ni <code>AGENTS.md</code>.</p>
+    </div>
+    <div class="card">
+      <div class="big">3 · ¿Baja algo de GitHub solo?</div>
+      <p><strong>Sí: <code>estado.json</code></strong>, desde <code>raw.githubusercontent.com</code> en cada ejecución del modo descarga. <strong>No</strong> descarga los instaladores ni actualiza el script: solo te muestra y abre los enlaces para que descargues tú.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="modos">Dos modos, un mismo programa</h2>
+  <p>El mismo <code>revisar_paginas.ps1</code> decide con qué modo arrancar. Si no le pasas <code>recolector</code> o <code>descarga</code>, el modo es <strong>automático</strong> y se comprueba si la PC es la recolectora:</p>
+  <div class="two-col">
+    <div class="panel">
+      <h3>¿Cómo reconoce a la recolectora?</h3>
+      <p>En <code>config.json</code> están guardados:</p>
+      <ul class="clean">
+        <li><code>recolectora_guid</code>: el <code>MachineGuid</code> de Windows de esa PC.</li>
+        <li><code>recolectora_volumen</code>: el serial del volumen <code>D:</code>.</li>
+      </ul>
+      <p>Si <strong>cualquiera de los dos</strong> coincide, modo <strong>recolector</strong>. Si ninguno coincide, modo <strong>descarga</strong>.</p>
+    </div>
+    <div class="panel">
+      <h3>Consecuencia práctica</h3>
+      <p>Copiar la carpeta completa a otra PC <strong>no</strong> la convierte en recolectora: el <code>MachineGuid</code> es de cada instalación de Windows. Allá arrancará automáticamente en modo descarga.</p>
+      <p class="small">Si quieres forzar un modo, existe <code>revisar_paginas.bat recolector</code> y <code>revisar_paginas.bat descarga</code>.</p>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Modo</th>
+          <th>Qué hace</th>
+          <th>¿Habla con GitHub?</th>
+          <th>¿Consulta versiones en la web?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Recolector</strong><br><span class="small">solo en la PC recolectora</span></td>
+          <td>Escanea sus carpetas, obtiene la versión local de cada programa, consulta la última versión publicada en la web, escribe <code>estado.json</code> y lo sube.</td>
+          <td><span class="pill yes">Sí</span> Baja cambios (<code>git pull</code>) y sube <code>estado.json</code> (<code>git push</code>).</td>
+          <td><span class="pill yes">Sí</span> winget, choco, GitHub, webs oficiales, uptodown…</td>
+        </tr>
+        <tr>
+          <td><strong>Descarga</strong><br><span class="small">cualquier otra PC</span></td>
+          <td>Baja <code>estado.json</code> y muestra qué programas tienen versión web mayor que la local registrada, con sus enlaces.</td>
+          <td><span class="pill auto">Solo lectura</span> Descarga <code>estado.json</code> de GitHub. No escribe ni sube nada.</td>
+          <td><span class="pill no">No</span> Usa los datos ya calculados en <code>estado.json</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="recolectora">En la PC recolectora: qué pasa al ejecutarlo</h2>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="step"><span class="num">1</span><h4>Detecta el modo</h4><p>Comprueba <code>MachineGuid</code> y serial de <code>D:</code> contra <code>config.json</code>. Coincide → recolector.</p></div>
+      <div class="step"><span class="num">2</span><h4>Actualiza el repo</h4><p>Si <code>git_push</code> está activo y no pasaste <code>-NoPush</code>, hace <code>git pull --ff-only origin main</code>.</p><span class="tag">Baja de GitHub</span></div>
+      <div class="step"><span class="num">3</span><h4>Lee la lista</h4><p>Lee <code>paginas.txt</code> y, si existe, <code>manual.txt</code> con versiones forzadas a mano.</p></div>
+      <div class="step"><span class="num">4</span><h4>Calcula versiones</h4><p>Por cada programa: versión local (nombre de fichero/metadatos) y versión web según su fuente.</p></div>
+    </div>
+    <div class="flow-row">
+      <div class="step green"><span class="num">5</span><h4>Escribe resultados</h4><p>Genera <code>estado.json</code> (UTF-8 sin BOM) e <code>informe.html</code> en la carpeta del proyecto.</p><span class="tag">Solo local</span></div>
+      <div class="step green"><span class="num">6</span><h4>Sube estado.json</h4><p><code>git add estado.json</code> → si cambió, commit <code>estado.json yyyy-MM-dd HH:mm</code> → <code>git push -u origin main</code>.</p><span class="tag">Sube a GitHub</span></div>
+      <div class="step green"><span class="num">7</span><h4>Muestra la ventana</h4><p>Se abre en un proceso aparte la ventana resumen con actualizaciones y “A revisar”, y se cierra la consola.</p><span class="tag">Solo local</span></div>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <p><strong>Lo que se commitea y sube a GitHub en una corrida normal:</strong> únicamente <code>estado.json</code>. Es el archivo puente entre la recolectora y las demás PCs.</p>
+    <p>Si cambiaste <code>paginas.txt</code>, el script o <code>config.json</code>, esos cambios <strong>no se suben solos</strong>: hay que hacer <code>git add</code>, <code>git commit</code> y <code>git push</code> a mano (como dice <code>AGENTS.md</code>).</p>
+  </div>
+
+  <div class="callout amber">
+    <p><strong>Ojo con <code>git pull</code>:</strong> antes de recolectar, si hay push habilitado, el script intenta traer los cambios de <code>origin/main</code>. Si hay cambios locales que chocan, avisa y sigue con lo local; no aborta la recolección.</p>
+  </div>
+
+  <h3>Qué contiene <code>estado.json</code></h3>
+  <p>Además de la fecha (<code>generado</code>), guarda por cada programa: <code>id</code>, <code>nombre</code>, <code>grupo</code>, <code>local</code> (versión medida en la recolectora), <code>web</code> (última publicada), <code>url</code> (página del programa), <code>descarga</code> (URL directa resuelta por el recolector), <code>archivo</code>, <code>revisar</code> y <code>nota</code>. Aparte guarda la lista <code>curiosear</code>.</p>
+  <pre><code>{
+  "generado": "2026-12-26T19:01:41",
+  "programas": [
+    {
+      "id": "notepad++",
+      "nombre": "Notepad++",
+      "grupo": "Instalados",
+      "local": "8.9.9.1",
+      "web": "8.9.9.1",
+      "url": "https://notepad-plus-plus.org/downloads/",
+      "descarga": "https://github.com/.../npp.8.9.9.1.Installer.x64.exe",
+      "archivo": "npp.8.9.9.1.Installer.x32.exe.zip",
+      "revisar": false,
+      "nota": ""
+    }
+  ],
+  "curiosear": []
+}</code></pre>
+
+  <p>El <code>informe.html</code> se regenera en cada corrida y es <strong>solo local</strong> (<code>.gitignore</code> lo excluye). Por eso no aparece en GitHub ni viaja a las demás PCs.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="descarga">En las PCs de descarga: qué pasa al ejecutarlo</h2>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="step violet"><span class="num">1</span><h4>Detecta el modo</h4><p>El GUID y el serial no coinciden con los de la recolectora → modo descarga.</p></div>
+      <div class="step violet"><span class="num">2</span><h4>Verifica paginas.txt</h4><p>Si no existe <code>paginas.txt</code>, el script se detiene con error. En descarga no lo usa para listar, pero exige que esté.</p></div>
+      <div class="step violet"><span class="num">3</span><h4>Baja estado.json</h4><p>Lo pide a <code>raw.githubusercontent.com/azufrecs/PageScan/main/estado.json</code> con un parámetro <code>?t=</code> para evitar caché.</p><span class="tag">Automático</span></div>
+      <div class="step violet"><span class="num">4</span><h4>Si falla la red</h4><p>Usa la copia local de <code>estado.json</code> que esté en la carpeta. Si tampoco existe, muestra error.</p><span class="tag">Respaldo local</span></div>
+    </div>
+    <div class="flow-row">
+      <div class="step violet"><span class="num">5</span><h4>Recalcula estados</h4><p>Compara <code>web</code> contra <code>local</code> del JSON y decide si es actualización, al día o “revisar”. Usa <code>descarga</code> como enlace si hay actualización.</p></div>
+      <div class="step violet"><span class="num">6</span><h4>Genera informe local</h4><p>Escribe <code>informe.html</code> en su propia carpeta con la fecha del <code>estado.json</code>.</p><span class="tag">Solo local</span></div>
+      <div class="step violet"><span class="num">7</span><h4>Ventana resumen</h4><p>Lista actualizaciones marcadas y “A revisar”. Botones: Abrir seleccionadas, Ver informe, Curiosear, Abrir Psiphon, Cerrar.</p></div>
+    </div>
+  </div>
+
+  <div class="callout violet">
+    <p><strong>La “versión local” que ves en la PC de descarga es la de la PC recolectora.</strong> El modo descarga no escanea las carpetas de la PC donde estás; solo lee lo que el recolector dejó en <code>estado.json</code>.</p>
+  </div>
+
+  <div class="callout">
+    <p><strong>“Abrir seleccionadas” y el doble clic no descargan archivos:</strong> abren en el navegador la URL de descarga (<code>descarga</code>) o la página del programa (<code>url</code>). Tú descargas e instalas/archivas manualmente. Si el enlace es oficial (no <code>uptodown</code>) y Psiphon no está activo, aparece un aviso antes de abrir.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="archivos">¿Qué archivo llevo, para qué sirve y se actualiza solo?</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Archivo</th>
+          <th>Para qué sirve</th>
+          <th>¿Va a GitHub?</th>
+          <th>¿Necesario en recolectora?</th>
+          <th>¿Necesario en PC de descarga?</th>
+          <th>¿Se actualiza solo?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>revisar_paginas.ps1</code></td>
+          <td>Motor completo: recolección, descarga, informe y ventana.</td>
+          <td><span class="pill yes">Sí</span> (si lo commiteas)</td>
+          <td><span class="pill yes">Sí</span></td>
+          <td><span class="pill yes">Sí</span></td>
+          <td><span class="pill no">No</span> en descarga. En recolectora lo actualiza el <code>git pull</code>.</td>
+        </tr>
+        <tr>
+          <td><code>revisar_paginas.bat</code></td>
+          <td>Lanzador de doble clic; pasa los argumentos al <code>.ps1</code>.</td>
+          <td><span class="pill yes">Sí</span> (si lo commiteas)</td>
+          <td><span class="pill yes">Sí</span></td>
+          <td><span class="pill yes">Sí</span> (o lanzas el .ps1 a mano)</td>
+          <td><span class="pill no">No</span></td>
+        </tr>
+        <tr>
+          <td><code>paginas.txt</code></td>
+          <td>Lista de programas, carpetas, filtros, fuentes y URLs.</td>
+          <td><span class="pill yes">Sí</span> (si lo commiteas)</td>
+          <td><span class="pill yes">Sí</span></td>
+          <td><span class="pill yes">Sí</span> (el script exige que exista; su contenido no se usa en descarga)</td>
+          <td><span class="pill no">No</span> en descarga. En recolectora lo actualiza el <code>git pull</code>.</td>
+        </tr>
+        <tr>
+          <td><code>config.json</code></td>
+          <td>GUID/serial de la recolectora, URL de <code>estado.json</code> y <code>git_push</code>.</td>
+          <td><span class="pill yes">Sí</span> (si lo commiteas)</td>
+          <td><span class="pill yes">Sí</span></td>
+          <td><span class="pill yes">Sí</span></td>
+          <td><span class="pill no">No</span></td>
+        </tr>
+        <tr>
+          <td><code>estado.json</code></td>
+          <td>Resultado publicado: versiones local/web, enlaces de descarga y “curiosear”.</td>
+          <td><span class="pill auto">Sí, automático</span> el script lo commitea y sube</td>
+          <td><span class="pill yes">Sí</span> (se genera)</td>
+          <td><span class="pill opt">Opcional</span> se baja de GitHub; tener copia sirve de respaldo sin red</td>
+          <td><span class="pill auto">Sí</span> en descarga se baja en cada corrida</td>
+        </tr>
+        <tr>
+          <td><code>informe.html</code></td>
+          <td>Informe HTML local de la última corrida.</td>
+          <td><span class="pill no">No</span> (ignorado por git)</td>
+          <td><span class="pill opt">Se genera solo</span></td>
+          <td><span class="pill opt">No hace falta llevarlo</span></td>
+          <td><span class="pill auto">Se regenera</span> en cada corrida</td>
+        </tr>
+        <tr>
+          <td><code>manual.txt</code></td>
+          <td>Overrides manuales de versión local (<code>id=version</code>).</td>
+          <td><span class="pill no">No</span> (ignorado por git)</td>
+          <td><span class="pill opt">Opcional</span></td>
+          <td><span class="pill no">No</span></td>
+          <td><span class="pill no">No</span></td>
+        </tr>
+        <tr>
+          <td><code>.git/</code></td>
+          <td>Historial y configuración del repositorio.</td>
+          <td><span class="pill no">Es el repo</span></td>
+          <td><span class="pill yes">Sí</span> (para pull/push)</td>
+          <td><span class="pill no">No</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>psiphon3.exe</code> y <code>.orig</code></td>
+          <td>VPN para abrir enlaces bloqueados; el botón “Abrir Psiphon” la busca.</td>
+          <td><span class="pill no">No</span> (ignorados por git)</td>
+          <td><span class="pill opt">Opcional</span></td>
+          <td><span class="pill opt">Opcional</span></td>
+          <td><span class="pill no">No</span></td>
+        </tr>
+        <tr>
+          <td><code>AGENTS.md</code></td>
+          <td>Guía de desarrollo para personas/agentes.</td>
+          <td><span class="pill yes">Sí</span></td>
+          <td><span class="pill no">No</span></td>
+          <td><span class="pill no">No</span></td>
+          <td><span class="pill no">No</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>Checklist mínima para una PC de descarga</h3>
+      <ul class="check">
+        <li><code>revisar_paginas.ps1</code></li>
+        <li><code>revisar_paginas.bat</code></li>
+        <li><code>config.json</code></li>
+        <li><code>paginas.txt</code> (obligatorio que exista)</li>
+      </ul>
+      <p class="small">Recomendado además: copiar <code>estado.json</code> como respaldo por si no hay internet o GitHub falla. Opcional: <code>psiphon3.exe</code> en la misma carpeta.</p>
+    </div>
+    <div class="panel">
+      <h3>Qué puedes omitir sin problema</h3>
+      <ul class="clean">
+        <li><code>.git/</code> (no se usa en modo descarga)</li>
+        <li><code>informe.html</code> (se regenera)</li>
+        <li><code>manual.txt</code> (solo lo usa el recolector)</li>
+        <li><code>AGENTS.md</code> (documentación de desarrollo)</li>
+        <li><code>psiphon3.exe.orig</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="todo">¿Y si me llevo toda la carpeta?</h2>
+  <div class="callout green">
+    <p><strong>Funciona.</strong> Al copiar todo (incluido <code>.git</code>), la otra PC arrancará en modo descarga porque su <code>MachineGuid</code>/serial no coinciden con <code>config.json</code>. En cada corrida bajará el <code>estado.json</code> más reciente desde GitHub y usará el local solo si falla la red.</p>
+    <p>Pero ten claro qué significa “automático”: <strong>solo se actualiza <code>estado.json</code></strong>. Las mejoras al script, cambios en <code>paginas.txt</code> o en <code>config.json</code> que hagas en la recolectora <strong>no llegan solas</strong> a la PC de descarga; hay que volver a copiarlas o, si llevaste el repo con <code>.git</code>, hacer un <code>git pull</code> manual allí (el script no hace <code>git pull</code> en modo descarga).</p>
+    <p>Eso sí: para que la lista de programas que vea la PC de descarga cambie, basta con que el <code>estado.json</code> nuevo la incluya, porque el modo descarga arma la lista desde <code>estado.json</code>, no desde su <code>paginas.txt</code>.</p>
+  </div>
+
+  <div class="callout amber">
+    <p><strong>Privacidad / git:</strong> el script solo lee y escribe en la carpeta del proyecto. En modo descarga no usa git ni credenciales; las credenciales de GitHub (Git Credential Manager) están en el perfil de Windows de la recolectora, no dentro de la carpeta del proyecto.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="no-hace">Lo que PageScan NO hace (para evitar malentendidos)</h2>
+  <div class="panel">
+    <ul class="cross">
+      <li><strong>No descarga instaladores.</strong> Solo abre la URL de descarga en el navegador; la descarga y el archivado son manuales.</li>
+      <li><strong>No actualiza el script en las PCs de descarga.</strong> El modo descarga solo baja <code>estado.json</code>.</li>
+      <li><strong>No escanea las carpetas de la PC de descarga.</strong> La versión <code>local</code> del informe es la medida en la recolectora.</li>
+      <li><strong>No sube nada desde la PC de descarga.</strong> No hace commit, push ni modifica <code>estado.json</code>.</li>
+      <li><strong>No instala ni verifica Psiphon.</strong> Solo intenta abrirlo si pulsas el botón; no es un programa monitoreado.</li>
+      <li><strong>No consulta versiones en vivo en modo descarga.</strong> Usa lo que ya está en <code>estado.json</code>.</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="faq">Preguntas frecuentes</h2>
+
+  <details>
+    <summary>¿Necesito tener Git instalado en la PC de descarga?</summary>
+    <p>No. En modo descarga el script no ejecuta git: solo descarga <code>estado.json</code> por HTTPS con <code>Invoke-WebRequest</code>.</p>
+  </details>
+
+  <details>
+    <summary>¿Qué pasa si la PC de descarga no tiene internet o GitHub falla?</summary>
+    <p>Intenta bajar <code>estado.json</code>; si falla, usa la copia local de <code>estado.json</code> de la carpeta y lo indica en la ventana/informe. Si no existe ninguna copia local, termina con error.</p>
+  </details>
+
+  <details>
+    <summary>Acabo de subir <code>estado.json</code> y la otra PC aún ve datos viejos. ¿Por qué?</summary>
+    <p><code>raw.githubusercontent.com</code> pasa por un CDN que puede tardar unos minutos en servir la versión nueva. El script agrega un parámetro <code>?t=</code> con la hora para evitar caché, pero si el CDN aún no propagó el cambio, reintenta más tarde.</p>
+  </details>
+
+  <details>
+    <summary>¿Puedo cambiar la lista de programas solo en la PC de descarga?</summary>
+    <p>No sirve editar su <code>paginas.txt</code>: en modo descarga el contenido de ese archivo no se lee, solo se comprueba que exista. La lista que se ve sale de <code>estado.json</code>, que se genera en la recolectora a partir de su <code>paginas.txt</code>.</p>
+  </details>
+
+  <details>
+    <summary>¿Qué pasa si ejecuto <code>revisar_paginas.bat</code> con argumentos?</summary>
+    <p><code>revisar_paginas.bat recolector</code> fuerza recolección; <code>revisar_paginas.bat descarga</code> fuerza descarga; <code>-NoWindow</code> evita la ventana resumen; <code>-NoPush</code> recolecta pero no hace commit/push a GitHub.</p>
+  </details>
+
+  <details>
+    <summary>¿Dónde veo los resultados en la PC de descarga?</summary>
+    <p>En la ventana resumen que se abre automáticamente (con “Actualizaciones” y “A revisar”) y en el archivo local <code>informe.html</code>, que se regenera en cada corrida.</p>
+  </details>
+
+  <footer>
+    Explicación basada en el código actual del proyecto PageScan. Archivos de referencia: <code>revisar_paginas.ps1</code>, <code>revisar_paginas.bat</code>, <code>config.json</code>, <code>paginas.txt</code>, <code>estado.json</code> y <code>.gitignore</code>.
+  </footer>
+</div>
+
+</body>
+</html>
