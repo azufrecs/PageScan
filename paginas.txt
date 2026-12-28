@@ -58,6 +58,7 @@ n-studio|N-Studio|Instalados|D:\software\.n-studio|(?i)^N-Studio|url:https://api
 opencode-terminal|OpenCode Terminal|Instalados|D:\software\.opencode_install\terminal|(?i)^opencode-windows-x64(?:-baseline)?\.zip$|url:https://api.github.com/repos/anomalyco/opencode/releases/latest;"tag_name"\s*:\s*"v?([^"]+)"|https://github.com/anomalyco/opencode/releases|https://github.com/anomalyco/opencode/releases/download/v{web}/opencode-windows-x64.zip
 opencode-windows|OpenCode Windows|Instalados|D:\software\.opencode_install\windows|(?i)^opencode-desktop-win-x64\.exe$|url:https://api.github.com/repos/anomalyco/opencode/releases/latest;"tag_name"\s*:\s*"v?([^"]+)"|https://github.com/anomalyco/opencode/releases|https://github.com/anomalyco/opencode/releases/download/v{web}/opencode-desktop-win-x64.exe
 wezterm|WezTerm|Instalados|D:\software\.WezTerm|(?i)^WezTerm-.*-setup\.|wezterm-nightly|https://wezterm.org/install/windows.html|https://github.com/wezterm/wezterm/releases/download/nightly/WezTerm-nightly-setup.exe
+geek-uninstaller|Geek Uninstaller (portable)|Instalados|D:\software\.uninstaller\.geek|(?i)^geek\.zip$|url:https://geekuninstaller.com/es/download;<b>(\d+(?:\.\d+)+)</b>\s*\[|https://geekuninstaller.com/es/download|https://geekuninstaller.com/geek.zip
 
 # ---------- No instalados (copia archivada, se revisa igual) ----------
 bootstrap|Bootstrap|No instalados|D:\software\.bootstrap|(?i)^bootstrap-|github:twbs/bootstrap|https://getbootstrap.com/

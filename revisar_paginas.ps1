@@ -313,32 +313,27 @@ function Parse-Source([string]$src) {
 function Get-WezTermNightlyWebInfo([string]$downloadUrl) {
     # La release "nightly" siempre usa la misma URL; la version real va en el
     # ProductVersion del PE del instalador (ej. 20261223-231546-5bd1a6af) y no
-    # en el tag ni en el nombre del asset.
+    # en el tag ni en el nombre del asset. Ese valor es fecha/hora UTC + hash
+    # corto del ultimo commit de main compilado, asi que lo reconstruimos con
+    # la API de commits en vez de bajar el instalador (~45 MB) en cada build.
     $api = 'https://api.github.com/repos/wezterm/wezterm/releases/tags/nightly'
     $r = Invoke-RestMethod -Uri $api -TimeoutSec 20 `
         -Headers @{ 'User-Agent' = 'PageScan'; 'Accept' = 'application/vnd.github+json' }
     $asset = @($r.assets | Where-Object { $_.browser_download_url -eq $downloadUrl })[0]
     if (-not $asset -or -not $asset.browser_download_url) { return $null }
     $dl = [string]$asset.browser_download_url
-    $sha = ([string]$asset.digest) -replace '(?i)^sha256:', ''
     $res = [pscustomobject]@{ Version = $null; Download = $dl }
 
-    if ($sha -match '^[0-9a-f]{64}$') {
-        $cache = Join-Path ([System.IO.Path]::GetTempPath()) ("pagescan_wezterm_nightly_$sha.exe")
-        if (-not (Test-Path -LiteralPath $cache)) {
-            try {
-                Invoke-WebRequest -UseBasicParsing -Uri $dl -TimeoutSec 180 `
-                    -Headers @{ 'User-Agent' = $UserAgent } -OutFile $cache
-                if ((Get-FileHash -LiteralPath $cache -Algorithm SHA256).Hash.ToLower() -ne $sha) {
-                    Remove-Item -LiteralPath $cache -Force -ErrorAction SilentlyContinue
-                }
-            } catch {
-                Remove-Item -LiteralPath $cache -Force -ErrorAction SilentlyContinue
-            }
-        }
-        if (Test-Path -LiteralPath $cache) {
-            $pv = ([string](Get-Item -LiteralPath $cache).VersionInfo.ProductVersion).Trim()
-            if ($pv -match '^\d{8}-\d{6}-[0-9a-f]+$') { $res.Version = $pv }
+    if ($asset.updated_at) {
+        $until = ([datetime]$asset.updated_at).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+        $cu = "https://api.github.com/repos/wezterm/wezterm/commits?sha=main&until=$until&per_page=1"
+        $commits = @(Invoke-RestMethod -Uri $cu -TimeoutSec 20 `
+            -Headers @{ 'User-Agent' = 'PageScan'; 'Accept' = 'application/vnd.github+json' })
+        $c = $commits[0]
+        if ($c -and $c.sha -and $c.commit -and $c.commit.committer -and $c.commit.committer.date) {
+            $when = ([datetime]$c.commit.committer.date).ToUniversalTime().ToString('yyyyMMdd-HHmmss')
+            $ver = $when + '-' + ([string]$c.sha).Substring(0, 8).ToLower()
+            if ($ver -match '^\d{8}-\d{6}-[0-9a-f]{8}$') { $res.Version = $ver }
         }
     }
     return $res

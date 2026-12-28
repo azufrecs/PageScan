@@ -158,8 +158,10 @@ Notas:
      nombre; se lee el `ProductVersion` del PE (o del `.exe` dentro del `.zip`), con formato
      `YYYYMMDD-HHMMSS-<hash>` (ej. `20261223-231546-5bd1a6af`).
      `ConvertTo-VersionParts` compara `YYYYMMDD` y `HHMMSS`, asi que tambien detecta nuevas builds
-     dentro del mismo dia. `Get-WezTermNightlyWebInfo` cachea el exe por SHA-256 en `%TEMP%`
-     para no bajarlo en cada corrida.
+     dentro del mismo dia. `Get-WezTermNightlyWebInfo` no baja el exe: reconstruye la version con
+     la fecha/hora UTC y el hash corto del ultimo commit de `main` anterior a `asset.updated_at`
+     (la API de commits de GitHub), que es exactamente lo que el build embebe en `ProductVersion`
+     (ej. commit `5bd1a6af` del 2026-12-23T23:15:46Z -> `20261223-231546-5bd1a6af`).
 5. Si ningun nombre trae version, cae a **metadatos** (`Get-VersionFromMetadata`):
    - `.exe`: mayor entre `FileVersion` y `ProductVersion`
    - `.zip`: extrae el `.exe`/`.msi` mas grande a temp y lee sus metadatos
