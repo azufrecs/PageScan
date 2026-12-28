@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-28T17:32:25",
+    "generado":  "2026-12-28T17:39:19",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -341,11 +341,11 @@
                           "id":  "scrcpy",
                           "nombre":  "scrcpy",
                           "grupo":  "Instalados",
-                          "local":  "5.0.1",
+                          "local":  "5.1",
                           "web":  "5.1",
                           "url":  "https://scrcpy.org/download/",
                           "descarga":  "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-win64-v5.1.zip",
-                          "archivo":  "scrcpy-win64-v5.0.1-orig.zip",
+                          "archivo":  "scrcpy-win64-v5.1.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
@@ -425,11 +425,11 @@
                           "id":  "wezterm",
                           "nombre":  "WezTerm",
                           "grupo":  "Instalados",
-                          "local":  "20240203-110809-5046fc22",
+                          "local":  "20261223-231546-5bd1a6af",
                           "web":  "20261223-231546-5bd1a6af",
                           "url":  "https://wezterm.org/install/windows.html",
                           "descarga":  "https://github.com/wezterm/wezterm/releases/download/nightly/WezTerm-nightly-setup.exe",
-                          "archivo":  "WezTerm-20240203-110809-5046fc22-setup.zip",
+                          "archivo":  "WezTerm-nightly-setup.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
