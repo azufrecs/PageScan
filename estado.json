@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-29T16:36:22",
+    "generado":  "2026-12-29T18:37:57",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -442,6 +442,90 @@
                           "url":  "https://geekuninstaller.com/es/download",
                           "descarga":  "https://geekuninstaller.com/geek.zip",
                           "archivo":  "geek.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "advanced-ip-scanner",
+                          "nombre":  "Advanced IP Scanner",
+                          "grupo":  "Instalados",
+                          "local":  "2.5.4594.1",
+                          "web":  "2.5.4594.1",
+                          "url":  "https://www.advanced-ip-scanner.com/es/download/",
+                          "descarga":  "https://download.advanced-ip-scanner.com/download/files/Advanced_IP_Scanner_2.5.4594.1.exe",
+                          "archivo":  "Advanced_IP_Scanner_2.5.4594.1.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "winmtr",
+                          "nombre":  "WinMTR (portable)",
+                          "grupo":  "Instalados",
+                          "local":  "0.92",
+                          "web":  "0.92",
+                          "url":  "https://github.com/WinMTR/WinMTR-Official/releases/",
+                          "descarga":  "https://github.com/WinMTR/WinMTR-Official/releases/download/v0.92/WinMTR-v092.zip",
+                          "archivo":  "WinMTR-v092.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "wireshark",
+                          "nombre":  "Wireshark (portable)",
+                          "grupo":  "Instalados",
+                          "local":  "5.0.1",
+                          "web":  "5.0.1",
+                          "url":  "https://www.wireshark.org/#download",
+                          "descarga":  "https://2.na.dl.wireshark.org/win64/WiresharkPortable64_5.0.1.paf.exe",
+                          "archivo":  "WiresharkPortable64_5.0.1.paf.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "iperf3",
+                          "nombre":  "iperf3",
+                          "grupo":  "Instalados",
+                          "local":  "3.22.2",
+                          "web":  "3.22.2",
+                          "url":  "https://github.com/esnet/iperf/releases",
+                          "descarga":  "https://github.com/esnet/iperf/releases/download/3.22.2/iperf-3.22.2.tar.gz",
+                          "archivo":  "iperf-3.22.2.tar.gz",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "nmap",
+                          "nombre":  "Nmap",
+                          "grupo":  "Instalados",
+                          "local":  "7.993",
+                          "web":  "7.993",
+                          "url":  "https://nmap.org/download.html",
+                          "descarga":  "https://nmap.org/dist/nmap-7.993-setup.exe",
+                          "archivo":  "nmap-7.993-setup.exe.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "wifiinfoview",
+                          "nombre":  "WifiInfoView (portable)",
+                          "grupo":  "Instalados",
+                          "local":  "3.00",
+                          "web":  "3.00",
+                          "url":  "https://www.nirsoft.net/utils/wifi_information_view.html",
+                          "descarga":  "https://www.nirsoft.net/utils/wifiinfoview-x64.zip",
+                          "archivo":  "wifiinfoview-x64.zip",
+                          "revisar":  false,
+                          "nota":  ""
+                      },
+                      {
+                          "id":  "tcpview",
+                          "nombre":  "TCPView (portable)",
+                          "grupo":  "Instalados",
+                          "local":  "4.19",
+                          "web":  "4.19",
+                          "url":  "https://learn.microsoft.com/en-us/sysinternals/downloads/tcpview",
+                          "descarga":  "https://download.sysinternals.com/files/TCPView.zip",
+                          "archivo":  "TCPView.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
