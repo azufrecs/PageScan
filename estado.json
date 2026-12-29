@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-29T16:28:54",
+    "generado":  "2026-12-29T16:36:22",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -366,24 +366,24 @@
                           "nombre":  "Ant Renamer",
                           "grupo":  "Instalados",
                           "local":  "2.13.0",
-                          "web":  null,
+                          "web":  "2.13.0",
                           "url":  "https://www.antp.be/software/renamer",
-                          "descarga":  "https://www.antp.be/software/renamer",
+                          "descarga":  "https://update.antp.be/renamer/antrenamer2_install.exe",
                           "archivo":  "antrenamer2_install.zip",
-                          "revisar":  true,
-                          "nota":  "no se pudo consultar la version web"
+                          "revisar":  false,
+                          "nota":  ""
                       },
                       {
                           "id":  "localsend",
                           "nombre":  "LocalSend",
                           "grupo":  "Instalados",
                           "local":  "1.19.1",
-                          "web":  null,
+                          "web":  "1.19.1",
                           "url":  "https://localsend.org/es/download",
-                          "descarga":  "https://localsend.org/es/download",
+                          "descarga":  "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.exe",
                           "archivo":  "LocalSend-1.19.1-windows-x86-64.zip",
-                          "revisar":  true,
-                          "nota":  "no se pudo consultar la version web"
+                          "revisar":  false,
+                          "nota":  ""
                       },
                       {
                           "id":  "n-studio",
@@ -401,13 +401,13 @@
                           "id":  "opencode-terminal",
                           "nombre":  "OpenCode Terminal",
                           "grupo":  "Instalados",
-                          "local":  null,
+                          "local":  "2.6.7",
                           "web":  "2.7.0",
                           "url":  "https://github.com/anomalyco/opencode/releases",
                           "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-windows-x64.zip",
-                          "archivo":  "",
-                          "revisar":  true,
-                          "nota":  "no se pudo consultar GitHub para identificar la version del zip"
+                          "archivo":  "opencode-windows-x64.zip",
+                          "revisar":  false,
+                          "nota":  ""
                       },
                       {
                           "id":  "opencode-windows",
