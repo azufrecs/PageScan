@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-28T17:39:19",
+    "generado":  "2026-12-29T16:28:54",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -246,7 +246,7 @@
                           "nombre":  "Telegram (portable)",
                           "grupo":  "Instalados",
                           "local":  "7.5.3.0",
-                          "web":  "7.5.3",
+                          "web":  "7.6.0",
                           "url":  "https://desktop.telegram.org/?setln=es",
                           "descarga":  "https://telegram.org/dl/desktop/win64_portable",
                           "archivo":  "Telegram.exe",
@@ -366,24 +366,24 @@
                           "nombre":  "Ant Renamer",
                           "grupo":  "Instalados",
                           "local":  "2.13.0",
-                          "web":  "2.13.0",
+                          "web":  null,
                           "url":  "https://www.antp.be/software/renamer",
-                          "descarga":  "https://update.antp.be/renamer/antrenamer2_install.exe",
+                          "descarga":  "https://www.antp.be/software/renamer",
                           "archivo":  "antrenamer2_install.zip",
-                          "revisar":  false,
-                          "nota":  ""
+                          "revisar":  true,
+                          "nota":  "no se pudo consultar la version web"
                       },
                       {
                           "id":  "localsend",
                           "nombre":  "LocalSend",
                           "grupo":  "Instalados",
                           "local":  "1.19.1",
-                          "web":  "1.19.1",
+                          "web":  null,
                           "url":  "https://localsend.org/es/download",
-                          "descarga":  "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.exe",
+                          "descarga":  "https://localsend.org/es/download",
                           "archivo":  "LocalSend-1.19.1-windows-x86-64.zip",
-                          "revisar":  false,
-                          "nota":  ""
+                          "revisar":  true,
+                          "nota":  "no se pudo consultar la version web"
                       },
                       {
                           "id":  "n-studio",
@@ -401,22 +401,22 @@
                           "id":  "opencode-terminal",
                           "nombre":  "OpenCode Terminal",
                           "grupo":  "Instalados",
-                          "local":  "2.6.7",
-                          "web":  "2.6.7",
+                          "local":  null,
+                          "web":  "2.7.0",
                           "url":  "https://github.com/anomalyco/opencode/releases",
-                          "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-windows-x64.zip",
-                          "archivo":  "opencode-windows-x64.zip",
-                          "revisar":  false,
-                          "nota":  ""
+                          "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-windows-x64.zip",
+                          "archivo":  "",
+                          "revisar":  true,
+                          "nota":  "no se pudo consultar GitHub para identificar la version del zip"
                       },
                       {
                           "id":  "opencode-windows",
                           "nombre":  "OpenCode Windows",
                           "grupo":  "Instalados",
                           "local":  "2.6.7",
-                          "web":  "2.6.7",
+                          "web":  "2.7.0",
                           "url":  "https://github.com/anomalyco/opencode/releases",
-                          "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-desktop-win-x64.exe",
+                          "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-desktop-win-x64.exe",
                           "archivo":  "opencode-desktop-win-x64.exe",
                           "revisar":  false,
                           "nota":  ""
