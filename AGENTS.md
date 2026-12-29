@@ -146,6 +146,7 @@ Notas:
    - `7-zip`: `7z2606` -> `26.06`
    - `smadav`: `smadav2026rev160` -> `2026.16.0`
    - `timesynctool`: `NetTimeSetup-320a3` -> `3.20 Alpha 3`
+   - `winmtr`: `WinMTR-v092` -> `0.92` (el PE del zip declara `0.9.0.2`, pero el tag oficial es `v0.92`)
    En `Get-LocalInfo`, casos especiales que no salen del nombre:
    - `psiphon`: compara fecha de publicacion de releases con el mtime del fichero.
    - `opencode-terminal`: identifica cada zip por SHA-256 contra el `digest` de los assets de
@@ -243,6 +244,10 @@ commit `estado.json yyyy-MM-dd HH:mm`, `git push -u origin main`; si la rama no 
   o la version local saldra mal.
 - Los ficheros `psiphon3.exe`/`psiphon3.exe.orig` no deben agregarse al repo.
 - Uptodown se usa como espejo por bloqueos desde Cuba; si una web oficial no responde, considerar `uptodown:`.
+- Wireshark: el filtro `^WiresharkPortable64_` deja fuera `npcap-*.exe.zip` (dependencia) y la version sale del nombre.
+- WinMTR: el zip no trae version en el nombre (el PE dice `0.9.0.2`); la columna `descarga` usa `re:` sobre la API de GitHub para sacar el asset `.zip`.
+- iperf3: los releases de `esnet/iperf` solo publican `iperf-<ver>.tar.gz`; la `descarga` se arma con `{web}`.
+- WifiInfoView y TCPView: el zip no trae version en el nombre; se lee el PE del `.exe` mas grande y la web se consulta en la pagina del programa (no en el zip directo).
 
 ## Verificacion rapida
 

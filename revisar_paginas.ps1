@@ -474,6 +474,12 @@ function Get-VersionFromFileName([string]$id, [string]$name) {
             $m = [regex]::Match($name, '(?i)^NetTimeSetup-(\d)(\d{2})a(\d+)')
             if ($m.Success) { return "$($m.Groups[1].Value).$($m.Groups[2].Value) Alpha $($m.Groups[3].Value)" }
         }
+        'winmtr' {
+            # El PE del zip declara 0.9.0.2, pero el release oficial es v0.92:
+            # WinMTR-v092.zip -> 0.92 (y v093 -> 0.93).
+            $m = [regex]::Match($name, '(?i)^WinMTR-v(\d)(\d{2})')
+            if ($m.Success) { return "$($m.Groups[1].Value).$($m.Groups[2].Value)" }
+        }
         'wezterm' {
             # Versiones por fecha: 20240203-110809-5046fc22 (sin puntos, no la saca la regex generica ni los metadatos PE).
             $m = [regex]::Match($name, '(?i)^WezTerm-(\d{8}-\d{6}-[0-9a-f]+)')
