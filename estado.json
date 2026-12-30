@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-30T15:39:23",
+    "generado":  "2026-12-30T15:50:48",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -245,11 +245,11 @@
                           "id":  "telegram",
                           "nombre":  "Telegram (portable)",
                           "grupo":  "Instalados",
-                          "local":  "7.5.3.0",
+                          "local":  "7.6.0",
                           "web":  "7.6.0",
                           "url":  "https://desktop.telegram.org/?setln=es",
                           "descarga":  "https://telegram.org/dl/desktop/win64_portable",
-                          "archivo":  "Telegram.exe",
+                          "archivo":  "td-portable-win-x64-7.6.0.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
@@ -401,11 +401,11 @@
                           "id":  "opencode-terminal",
                           "nombre":  "OpenCode Terminal",
                           "grupo":  "Instalados",
-                          "local":  "2.6.7",
+                          "local":  "2.7.0",
                           "web":  "2.7.0",
                           "url":  "https://github.com/anomalyco/opencode/releases",
                           "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-windows-x64.zip",
-                          "archivo":  "opencode-windows-x64-baseline.zip",
+                          "archivo":  "opencode-windows-x64.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
@@ -413,13 +413,13 @@
                           "id":  "opencode-windows",
                           "nombre":  "OpenCode Windows",
                           "grupo":  "Instalados",
-                          "local":  null,
+                          "local":  "2.7.0",
                           "web":  "2.7.0",
                           "url":  "https://github.com/anomalyco/opencode/releases",
                           "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-desktop-win-x64.exe",
-                          "archivo":  "",
-                          "revisar":  true,
-                          "nota":  "sin archivos que coincidan"
+                          "archivo":  "opencode-desktop-win-x64.zip",
+                          "revisar":  false,
+                          "nota":  ""
                       },
                       {
                           "id":  "wezterm",
