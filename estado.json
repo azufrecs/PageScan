@@ -1,5 +1,5 @@
 {
-    "generado":  "2026-12-29T18:41:43",
+    "generado":  "2026-12-30T15:39:23",
     "programas":  [
                       {
                           "id":  "notepad++",
@@ -405,7 +405,7 @@
                           "web":  "2.7.0",
                           "url":  "https://github.com/anomalyco/opencode/releases",
                           "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-windows-x64.zip",
-                          "archivo":  "opencode-windows-x64.zip",
+                          "archivo":  "opencode-windows-x64-baseline.zip",
                           "revisar":  false,
                           "nota":  ""
                       },
@@ -413,13 +413,13 @@
                           "id":  "opencode-windows",
                           "nombre":  "OpenCode Windows",
                           "grupo":  "Instalados",
-                          "local":  "2.6.7",
+                          "local":  null,
                           "web":  "2.7.0",
                           "url":  "https://github.com/anomalyco/opencode/releases",
                           "descarga":  "https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-desktop-win-x64.exe",
-                          "archivo":  "opencode-desktop-win-x64.exe",
-                          "revisar":  false,
-                          "nota":  ""
+                          "archivo":  "",
+                          "revisar":  true,
+                          "nota":  "sin archivos que coincidan"
                       },
                       {
                           "id":  "wezterm",
