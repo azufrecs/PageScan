@@ -138,7 +138,7 @@ Notas:
 ## Como se obtiene la version local
 
 1. Lista los ficheros de `carpeta` (raiz) y descarta extensiones `ini txt xml reg fac log jpg png
-   lnk md json cfg url pdf` y nombres `key.*`, `BonusPresets*`, `Updater.exe`, `td-portable*`.
+   lnk md json cfg url pdf` y nombres `key.*`, `BonusPresets*`, `Updater.exe`.
 2. Aplica el `filtro`.
 3. Intenta sacar la version del **nombre** con regex generica
    `(\d+(?:\.\d+)+(?:[\s._-]?(?:alpha|beta|rc)(?:[\s._-]?\d+)?)?)` y se queda con la mayor.
@@ -153,8 +153,9 @@ Notas:
      `anomalyco/opencode` y toma la **menor** version entre `opencode-windows-x64.zip` y
      `opencode-windows-x64-baseline.zip` (ambos deben estar al dia). Sus metadatos PE no sirven:
      el `opencode.exe` de dentro declara la version de Bun (`1.4.4`), no la de OpenCode.
-     El instalador `opencode-desktop-win-x64.exe` si trae `ProductVersion` (ej. `2.6.7`) y usa
-     la deteccion generica por metadatos.
+     El instalador `opencode-desktop-win-x64.exe` o su version comprimida
+     `opencode-desktop-win-x64.zip` si traen `ProductVersion` (ej. `2.6.7`) y usan la deteccion
+     generica por metadatos (en el zip se lee el `.exe` interno).
    - `wezterm`: el instalador nightly (`WezTerm-nightly-setup.zip`/`.exe`) no lleva version en el
      nombre; se lee el `ProductVersion` del PE (o del `.exe` dentro del `.zip`), con formato
      `YYYYMMDD-HHMMSS-<hash>` (ej. `20261223-231546-5bd1a6af`).
@@ -240,8 +241,11 @@ commit `estado.json yyyy-MM-dd HH:mm`, `git push -u origin main`; si la rama no 
   que la estable: usar siempre `/releases/latest`, no `github:`.
 - N-Studio: la descarga oficial x64 actual es MSIX (`N-Studio_Free_<ver>_Package_x64.msix`); la
   columna `descarga` la extrae del JSON con `re:` para no quedar atada a una version fija.
-- Filtros: excluir variantes (LanguagePack de TortoiseGit, Extension_Pack de VirtualBox, `td-portable`, etc.)
+- Filtros: excluir variantes (LanguagePack de TortoiseGit, Extension_Pack de VirtualBox, etc.)
   o la version local saldra mal.
+- Telegram portable: el instalador se guarda comprimido como `td-portable-win-x64-<ver>.zip`; el
+  filtro apunta a ese zip (la version sale del nombre), no a `Telegram.exe`, que puede quedar en
+  una version vieja en la misma carpeta.
 - Los ficheros `psiphon3.exe`/`psiphon3.exe.orig` no deben agregarse al repo.
 - Uptodown se usa como espejo por bloqueos desde Cuba; si una web oficial no responde, considerar `uptodown:`.
 - Wireshark: el filtro `^WiresharkPortable64_` deja fuera `npcap-*.exe.zip` (dependencia) y la version sale del nombre.

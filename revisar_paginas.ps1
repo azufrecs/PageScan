@@ -645,7 +645,7 @@ function Get-LocalInfo($entry) {
 
     $files = @(Get-ChildItem -LiteralPath $entry.Folder -File -ErrorAction SilentlyContinue | Where-Object {
         $_.Name -notmatch '(?i)\.(ini|txt|xml|reg|fac|log|jpe?g|png|lnk|md|json|cfg|url|pdf)$' -and
-        $_.Name -notmatch '(?i)^(key\.|BonusPresets|Updater\.exe$|td-portable)'
+        $_.Name -notmatch '(?i)^(key\.|BonusPresets|Updater\.exe$)'
     })
     if ($entry.Filter) { $files = @($files | Where-Object { $_.Name -match $entry.Filter }) }
     if ($files.Count -eq 0) { $info.Note = 'sin archivos que coincidan'; return $info }
